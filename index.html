@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AE BUILDER.com is a free MT5/MT4 EA Builder: build trading rules with indicators, trendlines and support/resistance, then generate MQL5 and MQL4 Expert Advisors and indicators, or TradeStation code. No coding needed.">
+<meta name="keywords" content="MT5 EA builder, MT4 EA builder, expert advisor generator, MQL5 generator, MQL4 generator, forex robot builder, indicator generator">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="AE BUILDER.com - MT5/MT4 EA Builder">
+<meta property="og:description" content="Build and generate MT5 and MT4 Expert Advisors and indicators without coding.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f3b63"><title>AE BUILDER.com - Free MT5/MT4 EA Builder, MQL Expert Advisor and Indicator Generator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20width%3D%2230%22%20height%3D%2230%22%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-label%3D%22AE%20Builder%20logo%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231f3b63%22%2F%3E%3Cline%20x1%3D%2220%22%20y1%3D%2212%22%20x2%3D%2220%22%20y2%3D%2240%22%20stroke%3D%22%232ecc71%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2218%22%20width%3D%2212%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%232ecc71%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%228%22%20x2%3D%2240%22%20y2%3D%2234%22%20stroke%3D%22%23e74c3c%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%2214%22%20rx%3D%222%22%20fill%3D%22%23e74c3c%22%2F%3E%3Cpolyline%20points%3D%228%2C40%2024%2C30%2036%2C36%2056%2C16%22%20fill%3D%22none%22%20stroke%3D%22%23f1c40f%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2258%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2217%22%20fill%3D%22%23fff%22%3EAE%3C%2Ftext%3E%3C%2Fsvg%3E">
+<style>
+:root{--navy:#344866;--maroon:#754242;--purple:#5b3b67;--blue:#164b7b;--line:#b9bdc4;--bg:#f5f5f5;--ink:#20242a}*{box-sizing:border-box}body{margin:0;background:#f1f1f1;color:var(--ink);font:13px Arial,sans-serif}.top{background:linear-gradient(#fff,#e8e8e8);padding:9px 12px;border-bottom:1px solid #aaa;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.tool{background:linear-gradient(#47739a,#092e50);color:white;border:1px solid #9aa8b7;border-radius:3px;padding:8px 10px;box-shadow:0 2px 3px #777;cursor:pointer}.tool b{display:block;font-size:12px}.right{margin-left:auto;font-size:11px;color:#355}.brand{padding:9px 4px 4px;font-weight:bold;color:#173b1e}.sub{font-size:10px;font-weight:normal;color:#666}.tabs{display:flex;gap:3px;padding:8px 5px 0;overflow:auto}.tab{white-space:nowrap;padding:7px 12px;background:linear-gradient(#eee,#c9cdd3);border:1px solid #9ca2aa;border-radius:5px 5px 0 0;cursor:pointer}.tab.active{background:#fff;border-bottom-color:#fff}.workspace{margin:0 5px 25px;background:#fff;border:1px solid #bbb;min-height:350px;padding:16px 5.5% 25px}.section{margin:10px 0 22px;border:1px solid #b9b9b9;border-radius:3px;box-shadow:2px 3px 4px #aaa;background:#fafafa}.section-head{padding:8px 10px;color:white;background:var(--navy);display:flex;align-items:center;gap:8px}.section.sell .section-head{background:var(--maroon)}.section.close .section-head{background:var(--purple)}.section-head small{margin-left:auto}.condition{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(100px,.7fr) minmax(100px,.8fr) auto;align-items:center;gap:8px;padding:9px 10px;border-top:1px solid #ddd;font-size:12px}.condition:nth-child(even){background:#f0f1f3}.cond-edit{cursor:pointer}.cond-edit:hover{background:#e3edf6}.cond-del,.addcond{border:0;background:transparent;cursor:pointer;font-size:18px}.cond-del{color:#b22}.addrow{text-align:center;padding:6px;border-top:1px solid #ddd}.addcond,.newblock{color:#174c86;font-weight:bold;font-size:12px}.newblock{display:block;margin:12px auto 20px;border:0;background:transparent;cursor:pointer}.logic{padding:8px 10px;background:#f4f5f6;border-top:1px dashed #aaa;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.logic select,.logic button{font-size:12px;padding:4px}.group{border:1px solid #b8c0cb;margin:8px;padding:5px;background:#fff}.group-label{font-size:11px;color:#4b5360;padding:3px 5px;font-weight:bold}.modal-back{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:12px;z-index:10}.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:#f7f7f7;border:1px solid #bbb;border-radius:5px;box-shadow:0 8px 30px #2228}.modal-head{background:#fff;padding:10px 12px;font-weight:bold;border-bottom:1px solid #ccc;display:flex;justify-content:space-between}.x{border:0;background:transparent;font-size:20px;cursor:pointer}.editor{display:grid;grid-template-columns:82px minmax(150px,1fr) 110px minmax(150px,1fr) 82px;gap:5px;padding:10px}.side button{width:100%;padding:6px 2px;margin-bottom:3px;background:linear-gradient(#fff,#c7ccd4);border:1px solid #aab1bc;border-radius:3px;font-size:11px;cursor:pointer}.side button.active{background:#dce9f5;border-color:#6686a4}.panel{border:1px solid #bbb;background:#fff;padding:6px;min-height:230px;overflow:auto}.search{width:100%;padding:5px;margin-bottom:5px}.items{height:132px;overflow:auto;border:1px solid #ddd}.item{padding:5px;font-size:12px;cursor:pointer}.item:hover,.item.sel{background:#dce8f5}.tiny-actions{font-size:10px;color:#14518b;margin:5px 0}.fields label{display:block;font-size:11px;font-weight:bold;margin:7px 0 2px}.fields input,.fields select{width:100%;padding:5px;border:1px solid #aaa}.operator select{width:100%;padding:6px;font-size:12px}.arrow{text-align:center;font-size:30px;color:#2685c7;padding-top:15px}.editor-foot{text-align:center;padding:5px 12px 14px}.primary{background:linear-gradient(#35658c,#092f55);color:white;border:1px solid #8ea1b4;padding:6px 18px;border-radius:3px;cursor:pointer}.help{font-size:11px;color:#555;line-height:1.4}.code{white-space:pre-wrap;background:#171d26;color:#d6e5ef;padding:12px;border-radius:4px;overflow:auto;font:12px monospace;min-height:220px}.inputrow{display:flex;gap:8px;align-items:center;margin:8px 0}.inputrow input{padding:6px;max-width:220px}.notice{background:#fff7dd;border:1px solid #e5ce8a;padding:9px;margin:10px 0;font-size:12px}.muted{color:#666;font-size:11px}@media(max-width:600px){.workspace{padding:10px 7px}.condition{grid-template-columns:1fr auto;gap:4px}.condition .operator,.condition .target{font-size:11px}.editor{grid-template-columns:65px minmax(0,1fr);gap:5px}.editor .leftside{grid-column:1;grid-row:1}.editor>.panel:not(.rightpanel){grid-column:2;grid-row:1}.editor .middle{display:block;grid-column:1/-1;grid-row:2;min-width:0;padding:7px 2px;border-top:1px solid #ddd;border-bottom:1px solid #ddd}.editor .middle .operator select{width:100%;min-height:38px}.editor .middle .arrow{display:none}.editor .middle .help{margin-top:6px}.editor .rightside{grid-column:1;grid-row:3}.editor .rightpanel{grid-column:2;grid-row:3}.panel{min-height:190px}.side button{font-size:10px}.right{width:100%;margin-left:0}.brand{font-size:13px}}
+</style></head><body>
+<div class="top"><button class="tool" onclick="newStrategy()">▣<b>New</b></button><button class="tool" onclick="openLibrary()">📂<b>Open</b></button><input id="loadFile" type="file" accept="application/json" hidden onchange="importFile(event)"><button class="tool" onclick="openLibrary()">▤<b>Save</b></button><button class="tool" onclick="showTab('Source')">▣<b>Source</b></button><div class="right"><svg width="30" height="30" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle" aria-label="AE Builder logo"><rect width="64" height="64" rx="14" fill="#1f3b63"/><line x1="20" y1="12" x2="20" y2="40" stroke="#2ecc71" stroke-width="3"/><rect x="14" y="18" width="12" height="16" rx="2" fill="#2ecc71"/><line x1="40" y1="8" x2="40" y2="34" stroke="#e74c3c" stroke-width="3"/><rect x="34" y="14" width="12" height="14" rx="2" fill="#e74c3c"/><polyline points="8,40 24,30 36,36 56,16" fill="none" stroke="#f1c40f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="17" fill="#fff">AE</text></svg> <b>AE BUILDER</b>.com · MT5/MT4 EA BUILDER</div></div>
+<div class="brand"><span id="strategyKind">Strategy</span>: <span id="strategyName">My MT5 Strategy</span> (<span id="strategyPlat">MetaTrader 5</span>)<div class="sub">AUTOTRADE · VERSION 1.2</div></div>
+<div class="tabs" id="tabs"><button class="tab active" onclick="showTab('Open Trade',this)">Open Trade</button><button class="tab" onclick="showTab('Close Trade',this)">Close Trade</button><button class="tab" onclick="showTab('Common',this)">Common</button><button class="tab" onclick="showTab('Money Management',this)">Money Management</button><button class="tab" onclick="showTab('Alerts',this)">Alerts</button><button class="tab" onclick="showTab('Inputs',this)">Inputs</button><button class="tab" onclick="showTab('Source',this)">Source</button></div>
+<div class="workspace" id="workspace"></div>
+<div class="modal-back" id="modal"><div class="modal"><div class="modal-head"><span id="modalTitle">Open Buy Order (Edit)</span><button class="x" onclick="closeModal()">✖</button></div><div class="editor">
+<div class="side leftside"><button class="active" onclick="category('Indicator',this)">Indicator</button><button onclick="category('Price',this)">Price</button><button onclick="category('Candlestick',this)">Candlestick</button><button onclick="category('At Time',this)">At Time</button><button onclick="category('Bar Opens',this)">Bar Opens</button><button onclick="category('Trades',this)">Trades</button><button onclick="category('S / R',this)">S / R</button><button onclick="category('Custom Indicator',this)">Custom Indicator</button><button onclick="category('Custom Code',this)">Custom Code</button></div>
+<div class="panel"><input class="search" id="searchInd" placeholder="Search indicators..." oninput="renderIndicators()"><div class="items" id="indicatorList"></div><div class="tiny-actions">Search&nbsp;&nbsp; Upload&nbsp;&nbsp; Delete</div><div class="fields" id="leftFields"></div></div>
+<div class="middle"><div class="operator"><select id="operator" onchange="opChanged()"><option value="is above">is above</option><option value="is below">is below</option><option value="crosses above">crosses above</option><option value="crosses below">crosses below</option><option value="crosses above live">crosses above (live)</option><option value="crosses below live">crosses below (live)</option><option value="is equal to">is equal to</option><option value="is not equal to">is not equal to</option><option value="breaks above">breaks above (live)</option><option value="breaks below">breaks below (live)</option><option value="pointing up">pointing up</option><option value="pointing down">pointing down</option><option value="pointing up live">pointing up (live)</option><option value="pointing down live">pointing down (live)</option><option value="&gt;=">&gt;=</option><option value="&lt;=">&lt;=</option></select></div><div class="arrow">➜</div><div class="help"><b>Comparison:</b> <i>is above/below</i> and <i>&gt;= / &lt;=</i> compare the last closed candle. <i>crosses above/below (live)</i> works like crosses but fires on the tick it happens, using the forming candle against the last closed candle, for any left and right side (for example one average crossing another). <i>breaks above/below (live)</i> fires on the tick the live price moves through the right side, without waiting for the candle to close (use Price Bid on the left). <i>pointing up/down</i> checks whether the left side is rising or falling versus the previous candle (no right side needed). <i>crosses above/below</i> fires only on the candle where the left side moves from one side of the right side to the other.</div></div>
+<div class="panel rightpanel"><div class="fields" id="rightFields"></div></div>
+<div class="side rightside"><button class="active" onclick="targetType('Indicator',this)">Indicator</button><button onclick="targetType('Price',this)">Price</button><button onclick="targetType('Candlestick',this)">Candlestick</button><button onclick="targetType('Trendline',this)">Trendline</button><button onclick="targetType('S / R',this)">S / R</button><button onclick="targetType('Trades',this)">Trades</button><button onclick="targetType('Value',this)">Value</button><button onclick="targetType('Custom Indicator',this)">Custom Indicator</button></div>
+</div><div class="editor-foot"><button class="primary" onclick="commitCondition()">OK</button></div></div></div>
+<div style="max-width:900px;margin:18px auto;padding:10px 14px;font-size:12px;color:#555;text-align:center;border-top:1px solid #ddd">AE BUILDER.com is a free code generator, not financial advice. Trading carries a high risk of loss. Always compile the generated code and test it on a demo account before using real money. Not affiliated with MetaQuotes, TradeStation or any broker.</div>
+<script>
+const timeframes=['Current','1 Minute','2 Minutes','3 Minutes','4 Minutes','5 Minutes','6 Minutes','10 Minutes','12 Minutes','15 Minutes','20 Minutes','30 Minutes','1 Hour','2 Hours','3 Hours','4 Hours','6 Hours','8 Hours','12 Hours','Daily','Weekly','Monthly'];
+function timeframeOptions(selected='Current'){return timeframes.map(v=>`<option ${v===selected?'selected':''}>${v}</option>`).join('')}
+const indicators=['Accelerator Oscillator','Accumulation / Distribution','Adaptive Moving Average','Alligator','Average Directional Movement Index','Average Directional Movement','Average True Range','Bears Power','Bollinger Bands','Bulls Power','Commodity Channel Index','DeMarker','Envelopes','Force Index','Fractals','Ichimoku','MACD','Momentum','Money Flow Index','Moving Average','Moving Average of Oscillator','On Balance Volume','Parabolic SAR','Relative Strength Index','Relative Vigor Index','Standard Deviation','Stochastic Oscillator','Williams Percent Range'];
+let strategy={name:'My MT5 Strategy',blocks:{buy:[{id:1,conditions:[],conditionJoin:'AND',join:'AND'}],sell:[{id:2,conditions:[],conditionJoin:'AND',join:'AND'}],closeBuy:[{id:3,conditions:[],conditionJoin:'AND',join:'AND'}],closeSell:[{id:4,conditions:[],conditionJoin:'AND',join:'AND'}]},nextId:5,inputs:{lots:'0.10',lotMode:'fixed',lotsPerAmount:'1',accountAmount:'1000',sizingBasis:'balance',riskPercent:'1',maxTrades:'1',dailyLossLimit:'0',maxSpread:'0',slippage:'20',trailingStop:'0',breakEvenTrigger:'0',breakEvenOffset:'0',tradeOnNewBar:true,allowBuy:true,allowSell:true,useTradingHours:false,startHour:0,endHour:23,tradeMonday:true,tradeTuesday:true,tradeWednesday:true,tradeThursday:true,tradeFriday:true,tradeSaturday:true,tradeSunday:true,enableAlerts:true,pushNotifications:false,stopLoss:'300',takeProfit:'600',useStopLoss:false,useTakeProfit:false,freshOnly:true,str_on:true,strMA:'20',strMethod:'EMA',strBars:'3',strFull:'0.25',strFlat:'15',strWeak:'40',strStrong:'70',strBlockFlat:true,strDirMatch:false,strMin:'None',strShow:true,usePips:false,askConfirm:false,retry_on:false,retryWait:'5',retryTimes:'5',startMin:'0',endMin:'0',longTrail_on:false,longTrail:'20',longTrailStep:'5',longTrailBE_on:false,longTrailBE:'0',shortTrail_on:false,shortTrail:'20',shortTrailStep:'5',shortTrailBE_on:false,shortTrailBE:'0',be_on:false,nextAfter_on:false,nextAfter:'1',nextAfterUnit:'Bars',nextAfterFrom:'open',maxDur_on:false,maxDur:'10',maxDurUnit:'Bars',minDur_on:false,minDur:'1',minDurUnit:'Bars',maxSpread_on:false,slippage_on:true,allowHedging:true,maxTrades_on:true,maxLong_on:false,maxLong:'1',maxShort_on:false,maxShort:'1',maxSL_on:false,maxSL:'0',minSL_on:false,minSL:'0',maxTP_on:false,maxTP:'0',minTP_on:false,minTP:'0',closePL_on:false,closeProfit:'0',closeLoss:'0',tooClose_on:false,tooClose:'0',custFn_on:false,custFn:'',mmStart:'0.1',mmProfitF:'1',mmLossF:'2',mmRestartProfit:true,mmRestartLoss:false,mmLossN_on:false,mmLossN:'1000',mmProfitN_on:false,mmProfitN:'1000',mmCode:'double MM_Size() //returns trade size\n{\n  return(0.1);\n}',magic:'1750106'}};
+
+function migrateGroup(g){if(!g||typeof g!=='object')return {type:'group',join:'AND',items:[]};if(!Array.isArray(g.items)){g.items=(g.conditions||[]).map(c=>({type:'condition',condition:c}));delete g.conditions;}g.type='group';g.join=g.conditionJoin||g.join||'AND';g.items=g.items.map(x=>x&&x.type==='group'?migrateGroup(x):x&&x.type==='condition'?x:{type:'condition',condition:x?.condition||x});return g}
+for(const k of ['buy','sell','closeBuy','closeSell'])strategy.blocks[k]=(strategy.blocks[k]||[]).map(migrateGroup);
+let activeTab='Open Trade',editing=null,cat='Indicator',target='Indicator',selectedIndicator='Moving Average';
+function blockData(){return activeTab==='Open Trade'?[['buy','Open Buy Order','buy'],['sell','Open Sell Order','sell']]:activeTab==='Close Trade'?[['closeBuy','Close Long Positions','close'],['closeSell','Close Short Positions','sell']]:[]}
+function featRow(label,key,fields){const on=!!strategy.inputs[key];return `<div class="inputrow"><label><input type="checkbox" ${on?'checked':''} onchange="setFeat('${key}',this.checked)"> ${label}</label></div>${on&&fields?`<div class="inputrow" style="padding-left:26px">${fields}</div>`:''}`}
+function strengthHtml(){const i=strategy.inputs;return `<h4>Signal strength and consolidation</h4>`+featRow('Trend strength and consolidation filter','str_on',`Average ${numF('strMA',60)} ${selF('strMethod',['EMA','SMA'])}, measured over ${numF('strBars',50)} bars; 100% = moves ${numF('strFull',60)} ATR per bar`)+(i.str_on?`<div class="inputrow" style="padding-left:26px">Consolidation below ${numF('strFlat',55)} % | Weak below ${numF('strWeak',55)} % | Strong from ${numF('strStrong',55)} %</div>`+boolRow('strBlockFlat','Do not trade while consolidating (average is flat)',true)+boolRow('strDirMatch','Buy only when the average points up, sell only when it points down',false)+`<div class="inputrow" style="padding-left:26px">Minimum strength to trade ${selF('strMin',['None','Weak','Moderate','Strong'])}</div>`+boolRow('strShow','Show direction, strength and consolidation on the chart',true):'')}
+function setFeat(k,v){strategy.inputs[k]=v;render()}
+function numF(k,w){return `<input type="number" step="any" min="0" style="width:${w||80}px" value="${strategy.inputs[k]??''}" onchange="strategy.inputs.${k}=this.value">`}
+function selF(k,opts){return `<select onchange="strategy.inputs.${k}=this.value">${opts.map(o=>`<option ${strategy.inputs[k]===o?'selected':''}>${o}</option>`).join('')}</select>`}
+function boolRow(k,label,def){const v=strategy.inputs[k]===undefined?def:strategy.inputs[k];return `<div class="inputrow"><label><input type="checkbox" ${v?'checked':''} onchange="strategy.inputs.${k}=this.checked"> ${label}</label></div>`}
+function moneyHtml(){const i=strategy.inputs;const m=i.lotMode;return `<h3>Money Management</h3><div class="notice">Choose how trade size is calculated. Stop loss and take profit are optional. Broker volume limits and steps are applied.</div><div class="inputrow">Position sizing method <select onchange="strategy.inputs.lotMode=this.value;render()"><option value="fixed" ${m==='fixed'?'selected':''}>Fixed size</option><option value="proportional" ${m==='proportional'?'selected':''}>Position sizing (lots per account amount)</option><option value="risk" ${m==='risk'?'selected':''}>Risk % per trade</option><option value="martingale" ${m==='martingale'?'selected':''}>Martingale / Anti-martingale</option><option value="custom" ${m==='custom'?'selected':''}>Custom code</option></select></div>${m==='fixed'?`<div class="inputrow">Fixed lot size ${numF('lots',90)}</div>`:m==='proportional'?`<div class="inputrow">1 lot per ${numF('accountAmount',90)} of account currency</div>`:m==='risk'?`<div class="inputrow">Risk per trade (%) ${numF('riskPercent',70)}</div>`:m==='martingale'?`<div class="inputrow">Start lots ${numF('mmStart',70)} Profit factor ${numF('mmProfitF',60)} Loss factor ${numF('mmLossF',60)}</div>${boolRow('mmRestartProfit','Restart after profit',true)}${boolRow('mmRestartLoss','Restart after loss',false)}${featRow('Restart after consecutive losses','mmLossN_on',numF('mmLossN',70)+' losses')}${featRow('Restart after consecutive profits','mmProfitN_on',numF('mmProfitN',70)+' profits')}`:`<div class="inputrow"><textarea style="width:100%;min-height:110px;font-family:monospace;font-size:12px" onchange="strategy.inputs.mmCode=this.value">${escapeHtml(i.mmCode||'')}</textarea></div><p class="help">Write a function named MM_Size() that returns the lot size.</p>`}${m==='proportional'||m==='risk'?`<div class="inputrow">Calculate from <select onchange="strategy.inputs.sizingBasis=this.value"><option value="balance" ${i.sizingBasis!=='equity'?'selected':''}>Account Balance</option><option value="equity" ${i.sizingBasis==='equity'?'selected':''}>Account Equity</option></select></div>`:''}<h4>Stop loss and take profit (optional)</h4>${featRow('Use stop loss','useStopLoss',`Stop loss ${numF('stopLoss')} ${i.usePips?'pips':'points'}${m==='risk'?'':''}`)}${m==='risk'&&!i.useStopLoss?'<p class="help">Risk % sizing needs a stop loss.</p>':''}${featRow('Use take profit','useTakeProfit',`Take profit ${numF('takeProfit')} ${i.usePips?'pips':'points'}`)}<h4>Account protection</h4><div class="inputrow">Daily loss limit (%) (0 = off) ${numF('dailyLossLimit',70)}</div><p class="help">The daily loss limit blocks new entries; it does not close existing trades. Martingale restarts from the start lots when the EA is reloaded.</p>`}
+function commonHtml(){const i=strategy.inputs;const u=i.usePips?'pips':'points';const days=[['Monday','tradeMonday'],['Tuesday','tradeTuesday'],['Wednesday','tradeWednesday'],['Thursday','tradeThursday'],['Friday','tradeFriday'],['Saturday','tradeSaturday'],['Sunday','tradeSunday']].map(([l,k])=>boolRow(k,l,true)).join('');
+const trail=(side,k)=>featRow(side+' positions: trailing stop',k+'_on',`Trail ${numF(k)} ${u}, step ${numF(k+'Step',60)} ${u} <label><input type="checkbox" ${i[k+'BE_on']?'checked':''} onchange="setFeat('${k}BE_on',this.checked)"> only above break even plus</label> ${i[k+'BE_on']?numF(k+'BE',60)+' '+u:''}`);
+return `<h3>Common settings</h3><div class="notice">Tick a feature to switch it on. Unticked features are not used by the generated EA.</div><h4>Trading permissions</h4>${boolRow('allowBuy','Allow Buy positions',true)}${boolRow('allowSell','Allow Sell positions',true)}${boolRow('tradeOnNewBar','Evaluate signals on new candle only',true)}${boolRow('freshOnly','Trade only when a signal becomes true while the EA is running (ignore a signal that is already true when the EA starts)',true)}<h4>Trailing stop and break even</h4>${trail('Long','longTrail')}${trail('Short','shortTrail')}${featRow('Break even','be_on',`Trigger ${numF('breakEvenTrigger')} ${u}, offset ${numF('breakEvenOffset',70)} ${u}`)}${strengthHtml()}<h4>Order management</h4>${boolRow('askConfirm','Ask manual confirmation (live trading only)',false)}${featRow('If sending order returns error, wait and retry','retry_on',`wait ${numF('retryWait',60)} seconds, retry ${numF('retryTimes',60)} times`)}<h4>Other settings</h4>${boolRow('usePips','Input pips instead of points',false)}<div class="inputrow">Magic number <input type="number" value="${i.magic}" onchange="strategy.inputs.magic=this.value"></div>${featRow('Time of the day (server time)','useTradingHours',`${numF('startHour',50)} : ${numF('startMin',50)} to ${numF('endHour',50)} : ${numF('endMin',50)}`)}<div class="inputrow">Day of the week</div>${days}${featRow('Next open trade after','nextAfter_on',`${numF('nextAfter',60)} ${selF('nextAfterUnit',['Bars','Minutes','Hours'])} after the previous trade's ${selF('nextAfterFrom',['open','close'])}`)}${featRow('Maximum trade duration','maxDur_on',`${numF('maxDur',60)} ${selF('maxDurUnit',['Bars','Minutes','Hours'])}`)}${featRow('Minimum trade duration (before a close rule may close it)','minDur_on',`${numF('minDur',60)} ${selF('minDurUnit',['Bars','Minutes','Hours'])}`)}${featRow('Maximum spread','maxSpread_on',`${numF('maxSpread',70)} ${u}`)}${featRow('Maximum slippage','slippage_on',`${numF('slippage',70)} ${u}`)}${boolRow('allowHedging','Allow hedging (long and short open together)',true)}${featRow('Maximum open trades','maxTrades_on',numF('maxTrades',60))}${featRow('Maximum long trades','maxLong_on',numF('maxLong',60))}${featRow('Maximum short trades','maxShort_on',numF('maxShort',60))}${featRow('Maximum stop loss','maxSL_on',numF('maxSL',70)+' '+u)}${featRow('Minimum stop loss','minSL_on',numF('minSL',70)+' '+u)}${featRow('Maximum take profit','maxTP_on',numF('maxTP',70)+' '+u)}${featRow('Minimum take profit','minTP_on',numF('minTP',70)+' '+u)}${featRow('Close all at profit / loss (account currency)','closePL_on',`profit ${numF('closeProfit',70)} loss ${numF('closeLoss',70)}`)}${featRow('Price too close (skip entry near an open trade)','tooClose_on',numF('tooClose',70)+' '+u)}${featRow('Add custom functions (MQL5)','custFn_on',`<textarea style="width:100%;min-height:110px;font-family:monospace;font-size:12px" onchange="strategy.inputs.custFn=this.value">${escapeHtml(i.custFn||'')}</textarea>`)}<p class="help">Not available: pending orders (the EA uses market orders only), next-open-after-time-of-day, and trailing a stop to an indicator, trendline or support/resistance value. Entry filters apply to new entries only; trailing, break-even and close rules stay active.</p>`}
+function showTab(tab,el){activeTab=tab;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');else [...document.querySelectorAll('.tab')].find(x=>x.textContent===tab)?.classList.add('active');render()}
+function render(){let w=document.getElementById('workspace');if(activeTab==='Source'){w.innerHTML=`<h3>Generated source code</h3><div class="notice">The generator creates MQL5 for supported price/value comparisons, standard indicators, custom .ex5 indicators through iCustom, and arbitrarily nested AND/OR rule groups. Unsupported selections are flagged rather than silently treated as valid rules. Always compile and test the generated EA in MetaEditor and Strategy Tester.</div><button class="primary" onclick="generateAny()">Generate code</button> <button class="primary" onclick="copyCode()">Copy code</button> <button class="primary" onclick="viewCode(lastCode)">View code</button> <button class="primary" id="downloadMq5" disabled>Download .mq5</button><div id="generatorStatus" class="notice">Generate source to validate the selected conditions.</div><pre class="code" id="codeOut">Click Generate code to build the current strategy.</pre>`;restoreSource();return}if(activeTab==='Money Management'){w.innerHTML=moneyHtml();return}if(activeTab==='Inputs'){w.innerHTML=`<h3>Inputs</h3><div class="inputrow">Strategy name <input value="${strategy.name}" onchange="strategy.name=this.value;document.getElementById('strategyName').textContent=this.value"></div><div class="notice">Strategy-specific parameters and external inputs will be listed here.</div>`;return}if(activeTab==='Common'){w.innerHTML=commonHtml();return}if(activeTab==='Alerts'){w.innerHTML=`<h3>Alerts</h3><div class="inputrow">Show MT5 terminal alerts <input type="checkbox" ${strategy.inputs.enableAlerts===false?'':'checked'} onchange="strategy.inputs.enableAlerts=this.checked"></div><div class="inputrow">Send MetaQuotes push notifications <input type="checkbox" ${strategy.inputs.pushNotifications?'checked':''} onchange="strategy.inputs.pushNotifications=this.checked"></div><p class="help">Push notifications also require MetaQuotes ID and notifications enabled in your MT5 terminal settings.</p>`;return}
+let html='';for(const [key,title,kind] of blockData()){let groups=strategy.blocks[key]||[];html+=`<section class="section ${kind}"><div class="section-head"><span>${title}</span><small>Rule builder · nested AND / OR</small><button class="tool" style="padding:4px 8px;margin-left:8px" onclick="makeOpposite('${key}')" title="Create opposite conditions in the matching table">⇄ Opposite conditions</button></div>`;groups.forEach((g,gi)=>{html+=renderRuleGroup(key,g,[gi],`GROUP ${gi+1}`);if(gi<groups.length-1)html+=`<div class="logic">Combine top-level group ${gi+1} with next group <select onchange="setTopJoin('${key}',${gi},this.value)"><option ${g.joinToNext==='AND'?'selected':''}>AND</option><option ${g.joinToNext!=='AND'?'selected':''}>OR</option></select></div>`});html+=`<div class="addrow"><button class="addcond" onclick="addGroup('${key}')">＋ Add top-level group</button></div></section>`}w.innerHTML=html||'<p>Select Open Trade or Close Trade to edit rules.</p>'}
+function toast(msg){let t=document.createElement('div');t.textContent=msg;t.style.cssText='position:fixed;left:10px;right:10px;bottom:16px;background:#20242a;color:#fff;padding:12px;border-radius:6px;z-index:200;font-size:13px;text-align:center';document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
+function makeOpposite(sourceKey){
+ const pair={buy:'sell',sell:'buy',closeBuy:'closeSell',closeSell:'closeBuy'};
+ const targetKey=pair[sourceKey]; if(!targetKey)return;
+ const source=strategy.blocks[sourceKey]||[];
+ const hasConditions=node=>(node.items||[]).some(it=>it.type==='group'?hasConditions(it):true);
+ if(!source.some(hasConditions)){toast('Add at least one condition first, then tap Opposite conditions.');return;}
+ const opMap={
+  'closes above':'closes below','closes below':'closes above',
+  'is above':'is below','is below':'is above',
+  'close over':'close under','close under':'close over',
+  'crosses above':'crosses below','crosses below':'crosses above','>=':'<=','<=':'>=','pointing up':'pointing down','pointing down':'pointing up','pointing up live':'pointing down live','pointing down live':'pointing up live','breaks above':'breaks below','breaks below':'breaks above','crosses above live':'crosses below live','crosses below live':'crosses above live',
+  'is greater than':'is less than','is less than':'is greater than',
+  'is greater than or equal':'is less than or equal','is less than or equal':'is greater than or equal',
+  'is equal to':'is equal to','is not equal to':'is not equal to'
+ };
+ const sideNameMap={
+  'Bullish candle':'Bearish candle','Bearish candle':'Bullish candle',
+  'Bullish engulfing':'Bearish engulfing','Bearish engulfing':'Bullish engulfing',
+  'Hammer':'Shooting star','Shooting star':'Hammer',
+  'Upper Trendline':'Lower Trendline','Lower Trendline':'Upper Trendline',
+  'Resistance':'Support','Support':'Resistance','Candle High':'Candle Low','Candle Low':'Candle High'
+ };
+ const oppositeJoin=value=>value==='AND'?'OR':'AND';
+ function invertSide(side){
+  if(!side)return side;
+  const x=JSON.parse(JSON.stringify(side));
+  if(sideNameMap[x.name])x.name=sideNameMap[x.name];
+  if(x.params&&x.params.slope==='Falling only')x.params.slope='Rising only';else if(x.params&&x.params.slope==='Rising only')x.params.slope='Falling only';
+  return x;
+ }
+ function invertNode(node){
+  const n=JSON.parse(JSON.stringify(node));
+  n.join=n.join||'AND';
+  
+  n.items=(n.items||[]).map(it=>{
+   if(it.type==='group')return invertNode(it);
+   const c=JSON.parse(JSON.stringify(it.condition||it));
+   const op=String(c.operator||'').toLowerCase();
+   c.operator=opMap[op]||c.operator;
+   c.left=invertSide(c.left);c.right=invertSide(c.right);
+   return {type:'condition',condition:c};
+  });
+  return n;
+ }
+ const generated=source.map(invertNode);
+ if(!strategy.blocks[targetKey])strategy.blocks[targetKey]=[];
+ strategy.blocks[targetKey]=strategy.blocks[targetKey].filter(g=>hasConditions(g));
+ const existing=strategy.blocks[targetKey];
+ if(existing.length)existing[existing.length-1].joinToNext='OR';
+ strategy.blocks[targetKey].push(...generated);
+ render();
+ toast('Opposite conditions added to the '+(targetKey==='sell'?'Sell':targetKey==='buy'?'Buy':targetKey==='closeSell'?'Close Short':'Close Long')+' section.');
+}
+function renderRuleGroup(key,node,path,label){let html=`<div class="group"><div class="group-label">${label} · Join children using <select onchange="setNodeJoin('${key}','${path.join('.')}',this.value)"><option ${node.join!=='OR'?'selected':''}>AND</option><option ${node.join==='OR'?'selected':''}>OR</option></select> <button class="addcond" onclick="addSubgroup('${key}','${path.join('.')}')">＋ Nested group</button> <button class="addcond" onclick="addTreeCondition('${key}','${path.join('.')}')">＋ Condition</button> <button class="cond-del" onclick="deleteTreeItem('${key}','${path.join('.')}')">Delete group</button></div>`;if(path.length===1&&(key==='closeBuy'||key==='closeSell')){html+=`<div class="logic">Close <input type="number" min="1" max="100" style="width:60px" value="${node.lotPct??100}" onchange="setGroupField('${key}',${path[0]},'lotPct',this.value)"> % of the position after <input type="number" min="0" style="width:70px" value="${node.pips??0}" onchange="setGroupField('${key}',${path[0]},'pips',this.value)"> <select onchange="setGroupField('${key}',${path[0]},'pipUnit',this.value)"><option value="pips" ${node.pipUnit!=='points'?'selected':''}>pips</option><option value="points" ${node.pipUnit==='points'?'selected':''}>points</option></select> in profit <span class="muted">0 = no profit needed, use the conditions only. With no conditions and a profit value, the rule is a partial take profit: it runs once per trade. With conditions and a profit value, both must be true. 1 pip = 10 points on 3/5-digit symbols.</span></div>`}node.items=node.items||[];node.items.forEach((item,i)=>{const childPath=path.concat(i);if(item.type==='group'){html+=renderRuleGroup(key,item,childPath,`NESTED GROUP ${i+1}`)}else{const c=item.condition||item;html+=`<div class="condition"><div class="cond-edit" onclick="editTreeCondition('${key}','${childPath.join('.')}')">${escapeHtml(c.left?.name)} ${c.left?.summary?'('+escapeHtml(c.left.summary)+')':''}</div><b class="operator">${escapeHtml(c.operator)}</b><div class="target">${escapeHtml(c.right?.name)} ${c.right?.summary?'('+escapeHtml(c.right.summary)+')':''}</div><div><button class="cond-del" onclick="deleteTreeItem('${key}','${childPath.join('.')}')">✖</button></div></div>`}});html+=`</div>`;return html}
+function nodeAt(key,path){let n={items:strategy.blocks[key]};for(const ix of path){n=(n.items||[])[Number(ix)];if(!n)return null;}return n}
+function addGroup(key){strategy.blocks[key].push({type:'group',join:'AND',items:[]});render()}
+function addSubgroup(key,path){let n=nodeAt(key,path.split('.'));n.items.push({type:'group',join:'AND',items:[]});render()}
+function addTreeCondition(key,path){const n=nodeAt(key,path.split('.'));const gi=Number(path.split('.')[0]);openEditor(key,gi,null,path.split('.'))}
+function editTreeCondition(key,path){const parts=path.split('.'),node=nodeAt(key,parts);openEditor(key,Number(parts[0]),null,parts.slice(0,-1),Number(parts[parts.length-1]))}
+function deleteTreeItem(key,path){const parts=path.split('.');if(parts.length===1){strategy.blocks[key].splice(Number(parts[0]),1)}else{const idx=Number(parts.pop()),parent=nodeAt(key,parts);parent.items.splice(idx,1)}render()}
+function setNodeJoin(key,path,val){nodeAt(key,path.split('.')).join=val;render()}
+function setGroupField(key,idx,field,val){strategy.blocks[key][idx][field]=val}
+function setTopJoin(key,idx,val){strategy.blocks[key][idx].joinToNext=val;render()}
+
+const legacyOps={'closes above':'is above','closes below':'is below','close over':'crosses above','close under':'crosses below','is greater than':'is above','is less than':'is below','is greater than or equal':'>=','is less than or equal':'<='};function normOp(o){return legacyOps[o]||o}
+function openEditor(key,gi,ci=null,path=null,itemIndex=null){const p=path||[String(gi)];editing={key,gi,path:p,ci,itemIndex};let old=null;if(itemIndex!==null){const n=nodeAt(key,p);const it=n.items[itemIndex];old=it?.condition||it}else if(ci!==null){const g=strategy.blocks[key][gi];old=g.items?.[ci]?.condition||g.conditions?.[ci]||null}selectedIndicator=old?.left.name||'Moving Average';cat=old?.left.category||'Indicator';target=old?.right.category||(selectedIndicator==='Moving Average'?'Price':'Trendline');document.querySelectorAll('.rightside button').forEach(b=>b.classList.toggle('active',b.textContent.trim()===target));document.getElementById('modalTitle').textContent=(key==='buy'?'Open Buy Order':key==='sell'?'Open Sell Order':key==='closeBuy'?'Close Long Positions':'Close Short Positions')+(old?' (Edit)':' (New Condition)');document.getElementById('operator').value=normOp(old?.operator)||'crosses above';opChanged();document.getElementById('modal').style.display='flex';document.getElementById('searchInd').value='';renderIndicators();renderLeftFields(old?.left);renderRightFields(old?.right);}
+function editCondition(k,g,c){openEditor(k,g,c)}function closeModal(){document.getElementById('modal').style.display='none'}
+function category(v,el){cat=v;const first={Indicator:indicators[0],'Custom Indicator':'Custom Indicator',Price:'Close',Candlestick:'Candle Open','At Time':'Time of day','Bar Opens':'New bar opens',Trades:'Open positions','S / R':'Support','Custom Code':'Custom MQL5 expression'};selectedIndicator=first[v]||'';document.querySelectorAll('.leftside button').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderIndicators();renderLeftFields()}
+function targetType(v,el){target=v;document.querySelectorAll('.rightside button').forEach(b=>b.classList.toggle('active',b===el));renderRightFields()}
+function renderIndicators(){let list=document.getElementById('indicatorList');let q=document.getElementById('searchInd').value.toLowerCase();let arr=cat==='Indicator'?indicators:cat==='Custom Indicator'?['Custom Indicator']:cat==='Price'?['Bid','Ask','Open','High','Low','Close','Median Price','Typical Price','Weighted Close']:cat==='Candlestick'?['Candle Open','Candle High','Candle Low','Candle Close','Bullish candle','Bearish candle','Bullish engulfing','Bearish engulfing','Doji','Pin bar']:cat==='At Time'?['Time of day']:cat==='Bar Opens'?['New bar opens']:cat==='Trades'?['Open positions','Open buy positions','Open sell positions','Floating profit']:cat==='S / R'?['Support','Resistance']:['Custom MQL5 expression'];list.innerHTML=arr.filter(x=>x.toLowerCase().includes(q)).map(x=>`<div class="item ${x===selectedIndicator?'sel':''}" onclick="selectIndicator('${x.replace(/'/g,"\\'")}')">⚑ ${x}</div>`).join('')||'<div class="item">No matches</div>'}
+function selectIndicator(v){selectedIndicator=v;renderIndicators();renderLeftFields()}
+function updateCustomArgType(prefix,i,type){const params={};for(let n=1;n<=8;n++){const v=document.getElementById(prefix+'_arg'+n),t=document.getElementById(prefix+'_arg'+n+'Type');if(v)params['arg'+n]=v.value;if(t)params['arg'+n+'Type']=t.value;}params['arg'+i+'Type']=type;if(prefix==='p'){params.file=document.getElementById('p_file')?.value;params.tf=document.getElementById('p_tf')?.value;params.buffer=document.getElementById('p_buffer')?.value;renderLeftFields({params});}else{params.file=document.getElementById('r_file')?.value;params.tf=document.getElementById('r_tf')?.value;params.buffer=document.getElementById('r_buffer')?.value;renderRightFields({params});}}
+function customArgFields(prefix,params={}){let out='';for(let i=1;i<=8;i++){const typ=params?.['arg'+i+'Type']||'number',val=params?.['arg'+i]??'';out+=`<label>Input ${i} type</label><select id="${prefix}_arg${i}Type" onchange="updateCustomArgType('${prefix}',${i},this.value)"><option value="number" ${typ==='number'?'selected':''}>Number</option><option value="bool" ${typ==='bool'?'selected':''}>True / False</option><option value="string" ${typ==='string'?'selected':''}>Text</option></select><label>Input ${i} value (optional)</label>${typ==='bool'?`<select id="${prefix}_arg${i}"><option value="true" ${String(val)==='true'?'selected':''}>True</option><option value="false" ${String(val)==='false'?'selected':''}>False</option></select>`:`<input id="${prefix}_arg${i}" type="${typ==='number'?'number':'text'}" step="any" value="${escapeHtml(val)}">`}`;}return out}
+function indicatorFields(prefix,name,p={}){
+ const input=(k,label,def,step='1')=>`<label>${label}</label><input id="${prefix}_${k}" type="number" step="${step}" value="${p[k]??def}">`;
+ const select=(k,label,opts,def)=>`<label>${label}</label><select id="${prefix}_${k}">${opts.map(v=>`<option ${String(p[k]??def)===v?'selected':''}>${v}</option>`).join('')}</select>`;
+ const price=['Close','Open','High','Low','Median','Typical','Weighted Close'];const methods=['SMA','EMA','SMMA','LWMA'];const volumes=['Tick','Real'];let h='';
+ if(name==='Moving Average')h+=input('period','Period',20)+input('shift','MA Shift',0)+select('method','MA Method',methods,'EMA')+select('price','Applied price',price,'Close')+`<p class="help"><b>Moving-average rule:</b> set Period (e.g. 20), Method (EMA/SMA/SMMA/LWMA), applied price and timeframe. Compare this MA with Price → Close for price-vs-MA rules, another indicator for MA-vs-MA rules, or Trendline → Upper/Lower Trendline.</p>`;
+ else if(name==='Relative Strength Index')h+=input('period','Period',14)+select('price','Applied price',price,'Close');
+ else if(name==='MACD'||name==='Moving Average of Oscillator')h+=input('fast','Fast EMA',12)+input('slow','Slow EMA',26)+input('signal','Signal SMA',9)+select('price','Applied price',price,'Close');
+ else if(name==='Bollinger Bands')h+=input('period','Period',20)+input('shift','Shift',0)+input('deviation','Deviation',2,'0.1')+select('price','Applied price',price,'Close');
+ else if(name==='Average True Range'||name==='Average Directional Movement Index'||name==='Average Directional Movement'||name==='Commodity Channel Index'||name==='DeMarker'||name==='Williams Percent Range'||name==='Relative Vigor Index')h+=input('period','Period',name==='Relative Vigor Index'?10:14)+(name==='Commodity Channel Index'?select('price','Applied price',price,'Typical'):'');
+ else if(name==='Stochastic Oscillator')h+=input('kperiod','%K period',5)+input('dperiod','%D period',3)+input('slowing','Slowing',3);
+ else if(name==='Momentum')h+=input('period','Period',14)+select('price','Applied price',price,'Close');
+ else if(name==='Parabolic SAR')h+=input('step','Step',0.02,'0.01')+input('max','Maximum',0.2,'0.01');
+ else if(name==='Adaptive Moving Average')h+=input('period','Period',14)+input('fastPeriod','Fast EMA',2)+input('slowPeriod','Slow EMA',30)+input('shift','Shift',0)+select('price','Applied price',price,'Close');
+ else if(name==='Alligator')h+=input('jawPeriod','Jaw period',13)+input('jawShift','Jaw shift',8)+input('teethPeriod','Teeth period',8)+input('teethShift','Teeth shift',5)+input('lipsPeriod','Lips period',5)+input('lipsShift','Lips shift',3)+select('method','MA Method',methods,'SMMA')+select('price','Applied price',price,'Median');
+ else if(name==='Bears Power'||name==='Bulls Power')h+=input('period','Period',13)+select('price','Applied price',price,'Close');
+ else if(name==='Envelopes')h+=input('period','Period',14)+input('shift','Shift',0)+select('method','MA Method',methods,'SMA')+select('price','Applied price',price,'Close')+input('deviation','Deviation (%)',0.1,'0.01');
+ else if(name==='Force Index')h+=input('period','Period',13)+select('method','MA Method',methods,'SMA')+select('volume','Volume',volumes,'Tick');
+ else if(name==='Money Flow Index')h+=input('period','Period',14)+select('volume','Volume',volumes,'Tick');
+ else if(name==='Standard Deviation')h+=input('period','Period',20)+input('shift','Shift',0)+select('method','MA Method',methods,'SMA')+select('price','Applied price',price,'Close');
+ else if(name==='Ichimoku')h+=input('tenkan','Tenkan-sen period',9)+input('kijun','Kijun-sen period',26)+input('senkou','Senkou Span B period',52);
+ else if(name==='Accumulation / Distribution'||name==='On Balance Volume')h+=select('volume','Volume',volumes,'Tick');
+ else h+=input('period','Period',14);
+ return h+`<label>Indicator buffer index</label><input id="${prefix}_buffer" type="number" min="0" max="7" value="${p.buffer??0}">`;
+}
+function renderLeftFields(old){let f=document.getElementById('leftFields');if(cat==='Custom Indicator'){f.innerHTML=`<label>Indicator file name (inside MQL5/Indicators)</label><input id="p_file" value="${old?.params?.file??'MyIndicator'}" placeholder="MyIndicator or Folder\\MyIndicator">${customArgFields('p',old?.params)}<label>Time Frame</label><select id="p_tf">${timeframeOptions(old?.params?.tf||'Current')}</select><label>Indicator buffer index</label><input id="p_buffer" type="number" min="0" value="${old?.params?.buffer??0}"><p class="help">Compile the custom indicator to .ex5 and place it in MQL5/Indicators. Up to eight inputs can be Number, true/false, or text. Configure input order and types exactly as the indicator expects.</p>`;}else if(cat==='Indicator'){f.innerHTML=`<label>Time Frame</label><select id="p_tf">${timeframeOptions(old?.params?.tf||'Current')}</select>${indicatorFields('p',selectedIndicator,old?.params||{})}`;}else if(cat==='Custom Code'){f.innerHTML=`<label>Custom MQL5 expression (must return a number)</label><textarea id="p_custom" rows="4" style="width:100%;padding:6px" placeholder="Example: iClose(_Symbol,_Period,1)"></textarea><p class="help">Enter a numeric MQL5 expression. This is inserted into the generated EA as source code; syntax errors will prevent compilation.</p>`;}else{f.innerHTML=`<label>${cat}</label><select id="p_simple"><option>${selectedIndicator}</option></select><label>Time Frame</label><select id="p_tf">${timeframeOptions(old?.params?.tf||'Current')}</select>${cat==='Candlestick'?`<label>Candle index (1 = last closed)</label><input id="p_candle" type="number" min="1" value="${old?.params?.candle??1}">`:''}`}}
+function renderRightFields(old){let f=document.getElementById('rightFields');if(target==='Custom Indicator'){f.innerHTML=`<label>Indicator file name (inside MQL5/Indicators)</label><input id="r_file" value="${old?.params?.file??'MyIndicator'}">${customArgFields('r',old?.params)}<label>Time Frame</label><select id="r_tf">${timeframeOptions(old?.params?.tf||'Current')}</select><label>Indicator buffer index</label><input id="r_buffer" type="number" min="0" value="${old?.params?.buffer??0}"><p class="help">Custom .ex5 file must be installed in MQL5/Indicators.</p>`;}else if(target==='Indicator'){const chosen=old?.name||document.getElementById('r_name')?.value||indicators[0];f.innerHTML=`<label>Indicator</label><select id="r_name" onchange="renderRightFields({name:this.value})">${indicators.map(i=>`<option ${i===chosen?'selected':''}>${i}</option>`).join('')}</select><label>Time Frame</label><select id="r_tf">${timeframeOptions(old?.params?.tf||'Current')}</select>${indicatorFields('r',chosen,old?.params||{})}`;}else if(target==='Trendline'){f.innerHTML=`<label>Trendline</label><select id="r_name"><option>Upper Trendline</option><option>Lower Trendline</option></select><label>Source</label><select id="r_source"><option ${old?.params?.source!=='Auto-detect'?'selected':''}>Drawn on chart</option><option ${old?.params?.source==='Auto-detect'?'selected':''}>Auto-detect</option></select><label>Auto-detect: swing strength (bars each side)</label><input id="r_strength" type="number" min="1" value="${old?.params?.strength??3}"><label>Auto-detect: line direction</label><select id="r_slope">${['Any','Falling only','Rising only'].map(u=>`<option ${(old?.params?.slope||'Any')===u?'selected':''}>${u}</option>`).join('')}</select><label>Auto-detect: lookback (bars)</label><input id="r_lookback" type="number" min="10" value="${old?.params?.lookback??100}"><label><input type="checkbox" id="r_draw" ${old?.params?.draw?'checked':''}> Draw lines on chart (auto-detect)</label><p class="help">Drawn on chart: uses trendlines or horizontal lines you draw (upper = highest, lower = lowest). Auto-detect: upper line joins the last two swing highs, lower line joins the last two swing lows.</p>`}else if(target==='S / R'){f.innerHTML=`<label>Level</label><select id="r_name"><option>Support</option><option>Resistance</option></select><label>Time interval</label><input id="r_interval" type="number" min="1" value="${old?.params?.interval??12}"><select id="r_unit">${['Bars','Hours','Days'].map(u=>`<option ${(old?.params?.unit||'Bars')===u?'selected':''}>${u}</option>`).join('')}</select><label><input type="checkbox" id="r_draw" ${old?.params?.draw?'checked':''}> Draw lines on chart</label>`}else if(target==='Price'){f.innerHTML=`<label>Price field</label><select id="r_name"><option>Close</option><option>Open</option><option>High</option><option>Low</option><option>Bid</option><option>Ask</option></select><label>Time Frame</label><select id="r_tf">${timeframeOptions(old?.params?.tf||'Current')}</select>`;}else if(target==='Candlestick'){const names=['Candle Open','Candle High','Candle Low','Candle Close','Bullish candle','Bearish candle','Bullish engulfing','Bearish engulfing','Doji','Pin bar','Hammer','Shooting star','Inside bar','Outside bar'];const chosen=old?.name||names[0];f.innerHTML=`<label>Candlestick pattern</label><select id="r_name">${names.map(x=>`<option ${x===chosen?'selected':''}>${x}</option>`).join('')}</select><label>Time Frame</label><select id="r_tf">${timeframeOptions(old?.params?.tf||'Current')}</select><label>Candle index (1 = last closed)</label><input id="r_candle" type="number" min="1" value="${old?.params?.candle??1}">`;}else if(target==='Trades'){const names=['Open positions','Open buy positions','Open sell positions','Floating profit','Closed profit','Position count'];const chosen=old?.name||names[0];f.innerHTML=`<label>Trade metric</label><select id="r_name">${names.map(x=>`<option ${x===chosen?'selected':''}>${x}</option>`).join('')}</select>`;}else if(target==='Value'){f.innerHTML=`<label>Value</label><input id="r_value" type="number" step="any" value="30">`;}else{f.innerHTML=`<label>${target}</label><select id="r_name"><option>${target==='Price'?'Close':target==='Candlestick'?'Bullish candle':target==='Trades'?'Open positions':target}</option></select><p class="help">Choose the comparison target.</p>`}if(old){if(old.name&&document.getElementById('r_name'))document.getElementById('r_name').value=old.name;if(old.value&&document.getElementById('r_value'))document.getElementById('r_value').value=old.value}}
+const tfCodeMap={'Current':'PERIOD_CURRENT','1 Minute':'PERIOD_M1','2 Minutes':'PERIOD_M2','3 Minutes':'PERIOD_M3','4 Minutes':'PERIOD_M4','5 Minutes':'PERIOD_M5','6 Minutes':'PERIOD_M6','10 Minutes':'PERIOD_M10','12 Minutes':'PERIOD_M12','15 Minutes':'PERIOD_M15','20 Minutes':'PERIOD_M20','30 Minutes':'PERIOD_M30','1 Hour':'PERIOD_H1','2 Hours':'PERIOD_H2','3 Hours':'PERIOD_H3','4 Hours':'PERIOD_H4','6 Hours':'PERIOD_H6','8 Hours':'PERIOD_H8','12 Hours':'PERIOD_H12','Daily':'PERIOD_D1','Weekly':'PERIOD_W1','Monthly':'PERIOD_MN1'};
+function summarize(sel,prefix,category,params){if(category==='Candlestick')return params.candle||'';if(category!=='Indicator'&&category!=='Custom Indicator')return '';return [...document.querySelectorAll(sel+' [id^="'+prefix+'"]')].filter(e=>!/Type$/.test(e.id)).map(e=>e.id===prefix+'tf'?(tfCodeMap[e.value]||e.value):e.value).filter(v=>v!=='').join(', ')}
+function getLeft(){let params={};['period','shift','fast','slow','signal','step','max','method','price','tf','interval','unit','deviation','buffer','kperiod','dperiod','slowing','file','arg1','arg2','arg3','arg4','arg5','arg6','arg7','arg8','arg1Type','arg2Type','arg3Type','arg4Type','arg5Type','arg6Type','arg7Type','arg8Type','fastPeriod','slowPeriod','jawPeriod','jawShift','teethPeriod','teethShift','lipsPeriod','lipsShift','tenkan','kijun','senkou','volume'] .forEach(k=>{let el=document.getElementById('p_'+k);if(el)params[k]=el.value});let custom=document.getElementById('p_custom')?.value||'';{const cd=document.getElementById('p_candle');if(cd)params.candle=cd.value}return {category:cat,name:selectedIndicator,custom,summary:summarize('#leftFields','p_',cat,params),params}}
+function getRight(){let name=document.getElementById('r_name')?.value||target;let value=document.getElementById('r_value')?.value;let params={};['period','shift','tf','interval','unit','buffer','file','fast','slow','signal','step','max','method','price','deviation','kperiod','dperiod','slowing','arg1','arg2','arg3','arg4','arg5','arg6','arg7','arg8','arg1Type','arg2Type','arg3Type','arg4Type','arg5Type','arg6Type','arg7Type','arg8Type','fastPeriod','slowPeriod','jawPeriod','jawShift','teethPeriod','teethShift','lipsPeriod','lipsShift','tenkan','kijun','senkou','volume'] .forEach(k=>{let el=document.getElementById('r_'+k);if(el)params[k]=el.value});{const dr=document.getElementById('r_draw');if(dr)params.draw=dr.checked;const cd=document.getElementById('r_candle');if(cd)params.candle=cd.value;const so=document.getElementById('r_source');if(so){params.source=so.value;params.strength=document.getElementById('r_strength').value;params.lookback=document.getElementById('r_lookback').value;params.slope=document.getElementById('r_slope').value}}return {category:target,name,value,summary:target==='Value'?value:target==='S / R'?`${params.interval||12} ${params.unit||'Bars'}`:target==='Trendline'?(params.source==='Auto-detect'?`auto ${params.strength}/${params.lookback}${params.slope&&params.slope!=='Any'?', '+params.slope.toLowerCase():''}`:''):summarize('#rightFields','r_',target,params),params}}
+function commitCondition(){let c={left:getLeft(),operator:document.getElementById('operator').value,right:getRight()};if(/^pointing/.test(c.operator))c.right={category:'Value',name:'-',value:'0',summary:'',params:{}};let parent=nodeAt(editing.key,editing.path||[String(editing.gi)]);if(editing.itemIndex!==null){parent.items[editing.itemIndex]={type:'condition',condition:c}}else{parent.items.push({type:'condition',condition:c})}closeModal();render()}
+function deleteCondition(k,g,c){const n=strategy.blocks[k][g];n.items.splice(c,1);render()}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
+function resetAll(){if(confirm('Start a new strategy? Current unsaved rules will be cleared.')){strategy={name:'New Strategy',blocks:{buy:[{id:1,conditions:[],conditionJoin:'AND',join:'AND'}],sell:[{id:2,conditions:[],conditionJoin:'AND',join:'AND'}],closeBuy:[{id:3,conditions:[],conditionJoin:'AND',join:'AND'}],closeSell:[{id:4,conditions:[],conditionJoin:'AND',join:'AND'}]},nextId:5,inputs:{lots:'0.10',lotMode:'fixed',lotsPerAmount:'1',accountAmount:'1000',sizingBasis:'balance',riskPercent:'1',maxTrades:'1',dailyLossLimit:'0',maxSpread:'0',slippage:'20',trailingStop:'0',breakEvenTrigger:'0',breakEvenOffset:'0',tradeOnNewBar:true,allowBuy:true,allowSell:true,useTradingHours:false,startHour:0,endHour:23,tradeMonday:true,tradeTuesday:true,tradeWednesday:true,tradeThursday:true,tradeFriday:true,tradeSaturday:true,tradeSunday:true,enableAlerts:true,pushNotifications:false,stopLoss:'300',takeProfit:'600',useStopLoss:false,useTakeProfit:false,freshOnly:true,str_on:true,strMA:'20',strMethod:'EMA',strBars:'3',strFull:'0.25',strFlat:'15',strWeak:'40',strStrong:'70',strBlockFlat:true,strDirMatch:false,strMin:'None',strShow:true,usePips:false,askConfirm:false,retry_on:false,retryWait:'5',retryTimes:'5',startMin:'0',endMin:'0',longTrail_on:false,longTrail:'20',longTrailStep:'5',longTrailBE_on:false,longTrailBE:'0',shortTrail_on:false,shortTrail:'20',shortTrailStep:'5',shortTrailBE_on:false,shortTrailBE:'0',be_on:false,nextAfter_on:false,nextAfter:'1',nextAfterUnit:'Bars',nextAfterFrom:'open',maxDur_on:false,maxDur:'10',maxDurUnit:'Bars',minDur_on:false,minDur:'1',minDurUnit:'Bars',maxSpread_on:false,slippage_on:true,allowHedging:true,maxTrades_on:true,maxLong_on:false,maxLong:'1',maxShort_on:false,maxShort:'1',maxSL_on:false,maxSL:'0',minSL_on:false,minSL:'0',maxTP_on:false,maxTP:'0',minTP_on:false,minTP:'0',closePL_on:false,closeProfit:'0',closeLoss:'0',tooClose_on:false,tooClose:'0',custFn_on:false,custFn:'',mmStart:'0.1',mmProfitF:'1',mmLossF:'2',mmRestartProfit:true,mmRestartLoss:false,mmLossN_on:false,mmLossN:'1000',mmProfitN_on:false,mmProfitN:'1000',mmCode:'double MM_Size() //returns trade size\n{\n  return(0.1);\n}',magic:'1750106'}};for(const k of ['buy','sell','closeBuy','closeSell'])strategy.blocks[k]=(strategy.blocks[k]||[]).map(migrateGroup);document.getElementById('strategyName').textContent=strategy.name;showTab('Open Trade')}}
+function saveStrategy(){let blob=new Blob([JSON.stringify(strategy,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mt5-strategy.json';a.click();URL.revokeObjectURL(a.href)}function loadStrategy(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{strategy=JSON.parse(r.result);for(const k of ['buy','sell','closeBuy','closeSell'])strategy.blocks[k]=(strategy.blocks[k]||[]).map(migrateGroup);document.getElementById('strategyName').textContent=strategy.name;render()}catch{alert('Invalid strategy file')}};r.readAsText(file)}
+function generateCode(){
+ const esc=(x)=>String(x??'').replace(/\\/g,'\\\\').replace(/"/g,'\\"');
+ const num=(v,d)=>Number.isFinite(Number(v))?String(Number(v)):String(d);
+ const all=[]; function collectTree(key,node,path=[]){(node.items||[]).forEach((it,i)=>{if(it.type==='group')collectTree(key,it,path.concat(i));else{const c=it.condition||it;all.push({key,gi:path[0]??0,path:path.concat(i),ci:i,c});}})} for(const key of ['buy','sell','closeBuy','closeSell']) (strategy.blocks[key]||[]).forEach((g,gi)=>collectTree(key,g,[gi]));
+ const supported=new Set(['Custom Indicator','Accelerator Oscillator','Accumulation / Distribution','Adaptive Moving Average','Alligator','Average Directional Movement Index','Average Directional Movement','Average True Range','Bears Power','Bollinger Bands','Bulls Power','Commodity Channel Index','DeMarker','Envelopes','Force Index','Fractals','Ichimoku','MACD','Momentum','Money Flow Index','Moving Average','Moving Average of Oscillator','On Balance Volume','Parabolic SAR','Relative Strength Index','Relative Vigor Index','Standard Deviation','Stochastic Oscillator','Williams Percent Range','Average True Range']);
+ const issues=[]; const sideSpecs=[]; const specMap=new Map();
+ function tfExpr(v){return ({'Current':'_Period','1 Minute':'PERIOD_M1','2 Minutes':'PERIOD_M2','3 Minutes':'PERIOD_M3','4 Minutes':'PERIOD_M4','5 Minutes':'PERIOD_M5','6 Minutes':'PERIOD_M6','10 Minutes':'PERIOD_M10','12 Minutes':'PERIOD_M12','15 Minutes':'PERIOD_M15','20 Minutes':'PERIOD_M20','30 Minutes':'PERIOD_M30','1 Hour':'PERIOD_H1','2 Hours':'PERIOD_H2','3 Hours':'PERIOD_H3','4 Hours':'PERIOD_H4','6 Hours':'PERIOD_H6','8 Hours':'PERIOD_H8','12 Hours':'PERIOD_H12','Daily':'PERIOD_D1','Weekly':'PERIOD_W1','Monthly':'PERIOD_MN1'})[v]||'_Period'}
+ function indicatorSpec(obj,owner){
+   const name=obj.name||''; if(!supported.has(name)){issues.push(`${owner}: ${name||obj.category} is not yet implemented by this generator.`);return null;}
+   const p=obj.params||{}; const tf=tfExpr(p.tf); let kind=name, args='';
+   if(name==='Custom Indicator'){const file=String(p.file||'').trim();if(!file){issues.push(`${owner}: custom indicator file name is required.`);return null;}if(!/^[a-zA-Z0-9_\\/ .-]+$/.test(file)){issues.push(`${owner}: custom indicator file name contains unsupported characters.`);return null;}const rawVals=[p.arg1,p.arg2,p.arg3,p.arg4,p.arg5,p.arg6,p.arg7,p.arg8];let gap=false;const vals=[];for(let ai=0;ai<rawVals.length;ai++){const v=rawVals[ai],typ=p['arg'+(ai+1)+'Type']||'number';if(v===undefined||v===null||String(v).trim()===''){gap=true;continue;}if(gap){issues.push(`${owner}: custom indicator inputs must be filled in order without gaps.`);return null;}if(typ==='bool')vals.push(String(v)==='true'?'true':'false');else if(typ==='string')vals.push('\"'+esc(v)+'\"');else{if(!Number.isFinite(Number(v))){issues.push(`${owner}: custom indicator input ${ai+1} must be numeric.`);return null;}vals.push(num(v,0));}}args=`${tf},\"${esc(file)}\"${vals.length?','+vals.join(','):''}`;kind='Custom Indicator';}
+   if(name==='Custom Indicator') { /* iCustom arguments were prepared above */ }
+   else if(name==='Moving Average') args=`${tf},${num(p.period,20)},${num(p.shift,0)},${({SMA:'MODE_SMA',EMA:'MODE_EMA',SMMA:'MODE_SMMA',LWMA:'MODE_LWMA'})[p.method]||'MODE_SMA'},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'})[p.price]||'PRICE_CLOSE'}`;
+   else if(name==='Relative Strength Index') args=`${tf},${num(p.period,14)},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW'})[p.price]||'PRICE_CLOSE'}`;
+   else if(name==='MACD') args=`${tf},${num(p.fast,12)},${num(p.slow,26)},${num(p.signal,9)},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'})[p.price]||'PRICE_CLOSE'}`;
+   else if(name==='Bollinger Bands') args=`${tf},${num(p.period,20)},${num(p.shift,0)},${num(p.deviation,2)},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'})[p.price]||'PRICE_CLOSE'}`;
+   else if(name==='Average True Range') args=`${tf},${num(p.period,14)}`;
+   else if(name==='Average Directional Movement Index'||name==='Average Directional Movement') args=`${tf},${num(p.period,14)}`;
+   else if(name==='Commodity Channel Index') args=`${tf},${num(p.period,14)},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'})[p.price]||'PRICE_TYPICAL'}`;
+   else if(name==='Stochastic Oscillator') args=`${tf},${num(p.kperiod,5)},${num(p.dperiod,3)},${num(p.slowing,3)},MODE_SMA,STO_LOWHIGH`;
+   else if(name==='Momentum') args=`${tf},${num(p.period,14)},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'})[p.price]||'PRICE_CLOSE'}`;
+   else if(name==='Williams Percent Range') args=`${tf},${num(p.period,14)}`;
+   else if(name==='Parabolic SAR') args=`${tf},${num(p.step,0.02)},${num(p.max,0.2)}`;
+   else if(name==='Accelerator Oscillator') args=`${tf}`;
+   else if(name==='Accumulation / Distribution'||name==='On Balance Volume') args=`${tf},${p.volume==='Real'?'VOLUME_REAL':'VOLUME_TICK'}`;
+   else if(name==='Adaptive Moving Average') args=`${tf},${num(p.period,14)},${num(p.fastPeriod,2)},${num(p.slowPeriod,30)},${num(p.shift,0)},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'})[p.price]||'PRICE_CLOSE'}`;
+   else if(name==='Alligator') args=`${tf},${num(p.jawPeriod,13)},${num(p.jawShift,8)},${num(p.teethPeriod,8)},${num(p.teethShift,5)},${num(p.lipsPeriod,5)},${num(p.lipsShift,3)},${({SMA:'MODE_SMA',EMA:'MODE_EMA',SMMA:'MODE_SMMA',LWMA:'MODE_LWMA'})[p.method]||'MODE_SMMA'},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'})[p.price]||'PRICE_MEDIAN'}`;
+   else if(name==='Bears Power'||name==='Bulls Power') args=`${tf},${num(p.period,13)},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'})[p.price]||'PRICE_CLOSE'}`;
+   else if(name==='DeMarker') args=`${tf},${num(p.period,14)}`;
+   else if(name==='Envelopes') args=`${tf},${num(p.period,14)},${num(p.shift,0)},${({SMA:'MODE_SMA',EMA:'MODE_EMA',SMMA:'MODE_SMMA',LWMA:'MODE_LWMA'})[p.method]||'MODE_SMA'},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'})[p.price]||'PRICE_CLOSE'},${num(p.deviation,0.1)}`;
+   else if(name==='Force Index') args=`${tf},${num(p.period,13)},${({SMA:'MODE_SMA',EMA:'MODE_EMA',SMMA:'MODE_SMMA',LWMA:'MODE_LWMA'})[p.method]||'MODE_SMA'},${p.volume==='Real'?'VOLUME_REAL':'VOLUME_TICK'}`;
+   else if(name==='Fractals') args=`${tf}`;
+   else if(name==='Ichimoku') args=`${tf},${num(p.tenkan,9)},${num(p.kijun,26)},${num(p.senkou,52)}`;
+   else if(name==='Money Flow Index') args=`${tf},${num(p.period,14)},${p.volume==='Real'?'VOLUME_REAL':'VOLUME_TICK'}`;
+   else if(name==='Relative Vigor Index') args=`${tf},${num(p.period,10)}`;
+   else if(name==='Standard Deviation') args=`${tf},${num(p.period,20)},${num(p.shift,0)},${({SMA:'MODE_SMA',EMA:'MODE_EMA',SMMA:'MODE_SMMA',LWMA:'MODE_LWMA'})[p.method]||'MODE_SMA'},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'})[p.price]||'PRICE_CLOSE'}`;
+   else if(name==='Moving Average of Oscillator') args=`${tf},${num(p.fast,12)},${num(p.slow,26)},${num(p.signal,9)},${({Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'})[p.price]||'PRICE_CLOSE'}`;
+   const buffer=Math.max(0,Math.min(4,Math.floor(Number(p.buffer)||0))); const key=JSON.stringify({kind,args,buffer});
+   if(!specMap.has(key)){const id=sideSpecs.length;specMap.set(key,id);sideSpecs.push({id,kind,args,buffer});}
+   return specMap.get(key);
+ }
+ function sideExpr(obj,owner){
+   if(obj.category==='Value') return {expr:num(obj.value,0),kind:'numeric'};
+   if(obj.category==='Price'){
+     const nm=obj.name||'Close'; const T_=tfExpr(obj.params?.tf); if(nm==='Median Price')return {expr:`((iHigh(_Symbol,${T_},shift)+iLow(_Symbol,${T_},shift))/2.0)`,kind:'price'}; if(nm==='Typical Price')return {expr:`((iHigh(_Symbol,${T_},shift)+iLow(_Symbol,${T_},shift)+iClose(_Symbol,${T_},shift))/3.0)`,kind:'price'}; if(nm==='Weighted Close')return {expr:`((iHigh(_Symbol,${T_},shift)+iLow(_Symbol,${T_},shift)+2.0*iClose(_Symbol,${T_},shift))/4.0)`,kind:'price'}; const fn=({Open:'iOpen',High:'iHigh',Low:'iLow',Close:'iClose',Bid:'SymbolInfoDouble',Ask:'SymbolInfoDouble'})[nm];
+     if(!fn){issues.push(`${owner}: unsupported price field ${nm}`);return {expr:'0.0',kind:'unsupported'};}
+     if(nm==='Bid'||nm==='Ask')return {expr:`(shift<=0?${nm==='Bid'?'SymbolInfoDouble(_Symbol,SYMBOL_BID)':'SymbolInfoDouble(_Symbol,SYMBOL_ASK)'}:iClose(_Symbol,${T_},shift))`,kind:'price'};
+     return {expr:`${fn}(_Symbol,${tfExpr(obj.params?.tf)},shift)`,kind:'price'};
+   }
+   if(obj.category==='Indicator'||obj.category==='Custom Indicator') {const id=indicatorSpec(obj,owner);return id===null?{expr:'0.0',kind:'unsupported'}:{expr:`ReadIndicator(${id},shift)`,kind:'indicator'};}
+   if(obj.category==='Candlestick'&&/^Candle (Open|High|Low|Close)$/.test(obj.name||'')){const f2={Open:'iOpen',High:'iHigh',Low:'iLow',Close:'iClose'}[obj.name.slice(7)];const ix=Math.max(1,Math.floor(Number(obj.params?.candle)||1));return {expr:`${f2}(_Symbol,${tfExpr(obj.params?.tf)},shift+${ix-1})`,kind:'price'};}
+   if(obj.category==='Candlestick') return {expr:`CandlePatternValue(\"${esc(obj.name)}\",shift)`,kind:'expression'};
+   if(obj.category==='At Time') return {expr:'TimeOfDayValue(shift)',kind:'expression'};
+   if(obj.category==='Bar Opens') return {expr:'1.0',kind:'numeric'};
+   if(obj.category==='Trades') return {expr:`TradeMetricValue(\"${esc(obj.name)}\")`,kind:'expression'};
+   if(obj.category==='S / R') return {expr:`SupportResistanceValue(\"${esc(obj.name)}\",shift,${num(obj.params?.interval,20)},\"${esc(obj.params?.unit||'Bars')}\",${obj.params?.draw?'true':'false'})`,kind:'expression'};
+   if(obj.category==='Trendline'){const up=obj.name==='Upper Trendline'?'true':'false';if(obj.params?.source==='Auto-detect')return {expr:`AutoTrendValue(${up},shift,${Math.max(1,Math.floor(Number(obj.params.strength)||3))},${Math.max(10,Math.floor(Number(obj.params.lookback)||100))},${obj.params.draw?'true':'false'},${obj.params.slope==='Falling only'?1:obj.params.slope==='Rising only'?2:0})`,kind:'expression'};return {expr:`TrendlineValue(${up},shift)`,kind:'expression'};}
+   if(obj.category==='Custom Code') { if(!obj.custom||!obj.custom.trim()){issues.push(`${owner}: custom MQL5 expression is empty.`);return {expr:'0.0',kind:'unsupported'};} return {expr:`(${obj.custom})`,kind:'expression'}; }
+   issues.push(`${owner}: ${obj.category||'unknown'} (${obj.name||''}) needs implementation before this strategy can be generated.`);return {expr:'0.0',kind:'unsupported'};
+ }
+ const compiled=[];
+ for(const item of all){const l=sideExpr(item.c.left,`${item.key} condition ${item.ci+1} left`);const r=sideExpr(item.c.right,`${item.key} condition ${item.ci+1} right`);compiled.push({...item,l,r});}
+ const lines=[]; const add=(x='')=>lines.push(x);
+ add('// Generated by AE Builder v1.2');add('// Custom indicators must be compiled as .ex5 and installed in MQL5/Indicators.');add('// Review in MetaEditor and run in Strategy Tester before any live trading.');add('#property version "1.20"');add('#include <Trade/Trade.mqh>');add('CTrade trade;');add('int CountOurPositions(); int CountOurPositionsByType(const ENUM_POSITION_TYPE type); double OurFloatingProfit(); void NotifyTrade(const string message); void ClosePositions(const ENUM_POSITION_TYPE type,const double pct,const double minProfit,const bool unitPips,const int blk);');add('');
+ add(`input long InpMagicNumber = ${num(strategy.inputs.magic,1750106)};`);
+ add(`input double InpFixedLots = ${num(strategy.inputs.lots,0.10)};`);
+ add(`input bool InpUseProportionalLots = ${strategy.inputs.lotMode==='proportional'?'true':'false'};`);
+ add(`input bool InpUseRiskPercent = ${strategy.inputs.lotMode==='risk'?'true':'false'};`);
+ add(`input double InpLotsPerAccountAmount = ${num(strategy.inputs.lotsPerAmount,1.0)};`);
+ add(`input double InpAccountAmountForSizing = ${num(strategy.inputs.accountAmount,1000.0)};`);
+ add(`input bool InpSizeFromEquity = ${strategy.inputs.sizingBasis==='equity'?'true':'false'};`);
+ add(`input double InpRiskPercent = ${num(strategy.inputs.riskPercent,1.0)};`);
+ add(`input int InpMaxOpenTrades = ${strategy.inputs.maxTrades_on?num(strategy.inputs.maxTrades,1):0};`);
+ add(`input double InpDailyLossLimitPercent = ${num(strategy.inputs.dailyLossLimit,0)};`);
+ add(`input int InpMaxSpreadPoints = ${strategy.inputs.maxSpread_on?num(strategy.inputs.maxSpread,0):0};`);
+ add(`input int InpSlippagePoints = ${strategy.inputs.slippage_on?num(strategy.inputs.slippage,20):20};`);
+ add(`input int InpTrailingStopPoints = 0;`);
+ add(`input int InpBreakEvenTriggerPoints = ${strategy.inputs.be_on?num(strategy.inputs.breakEvenTrigger,0):0};`);
+ add(`input int InpBreakEvenOffsetPoints = ${strategy.inputs.be_on?num(strategy.inputs.breakEvenOffset,0):0};`);
+ add(`input bool InpEnableAlerts = ${strategy.inputs.enableAlerts===false?'false':'true'};`);
+ add(`input bool InpPushNotifications = ${strategy.inputs.pushNotifications?'true':'false'};`);
+ add(`input bool InpTradeOnNewBar = ${strategy.inputs.tradeOnNewBar===false?'false':'true'};`);
+ add(`input bool InpAllowBuy = ${strategy.inputs.allowBuy===false?'false':'true'};`);
+ add(`input bool InpAllowSell = ${strategy.inputs.allowSell===false?'false':'true'};`);
+ add(`input bool InpUseTradingHours = ${strategy.inputs.useTradingHours?'true':'false'};`);
+ add(`input int InpStartHour = ${num(strategy.inputs.startHour,0)};`);
+ add(`input int InpEndHour = ${num(strategy.inputs.endHour,23)};`);
+ add(`input bool InpTradeMonday = ${strategy.inputs.tradeMonday===false?'false':'true'};`);
+ add(`input bool InpTradeTuesday = ${strategy.inputs.tradeTuesday===false?'false':'true'};`);
+ add(`input bool InpTradeWednesday = ${strategy.inputs.tradeWednesday===false?'false':'true'};`);
+ add(`input bool InpTradeThursday = ${strategy.inputs.tradeThursday===false?'false':'true'};`);
+ add(`input bool InpTradeFriday = ${strategy.inputs.tradeFriday===false?'false':'true'};`);
+ add(`input bool InpTradeSaturday = ${strategy.inputs.tradeSaturday===false?'false':'true'};`);
+ add(`input bool InpTradeSunday = ${strategy.inputs.tradeSunday===false?'false':'true'};`);
+ if(strategy.inputs.lotMode==='risk'&&!strategy.inputs.useStopLoss)issues.push('Risk % lot sizing needs a stop loss. Turn on Use stop loss in Money Management.');
+ add(`input int InpStopLossPoints = ${strategy.inputs.useStopLoss?num(strategy.inputs.stopLoss,300):0};`);add(`input int InpTakeProfitPoints = ${strategy.inputs.useTakeProfit?num(strategy.inputs.takeProfit,600):0};`);
+ {const I=strategy.inputs,N=(k,d)=>num(I[k],d),F=(f,k)=>I[f]?N(k,0):0,uc=u=>u==='Minutes'?1:u==='Hours'?2:0,B=v=>v?'true':'false';
+ add(`input bool InpUsePips = ${B(I.usePips)};`);add(`input int InpStartMinute = ${N('startMin',0)};`);add(`input int InpEndMinute = ${N('endMin',0)};`);
+ add(`input bool InpAskConfirm = ${B(I.askConfirm)};`);add(`input int InpRetryWait = ${I.retry_on?N('retryWait',5):0};`);add(`input int InpRetryTimes = ${I.retry_on?N('retryTimes',5):0};`);
+ add(`input int InpLongTrailPips = ${F('longTrail_on','longTrail')};`);add(`input int InpLongTrailStep = ${N('longTrailStep',0)};`);add(`input int InpLongTrailBE = ${I.longTrailBE_on?N('longTrailBE',0):-1};`);
+ add(`input int InpShortTrailPips = ${F('shortTrail_on','shortTrail')};`);add(`input int InpShortTrailStep = ${N('shortTrailStep',0)};`);add(`input int InpShortTrailBE = ${I.shortTrailBE_on?N('shortTrailBE',0):-1};`);
+ add(`input bool InpAllowHedging = ${B(I.allowHedging!==false)};`);add(`input int InpMaxLongTrades = ${F('maxLong_on','maxLong')};`);add(`input int InpMaxShortTrades = ${F('maxShort_on','maxShort')};`);
+ add(`input int InpNextTradeAfter = ${F('nextAfter_on','nextAfter')};`);add(`input int InpNextTradeUnit = ${uc(I.nextAfterUnit)};`);add(`input bool InpNextTradeFromClose = ${B(I.nextAfterFrom==='close')};`);
+ add(`input int InpMaxDuration = ${F('maxDur_on','maxDur')};`);add(`input int InpMaxDurationUnit = ${uc(I.maxDurUnit)};`);add(`input int InpMinDuration = ${F('minDur_on','minDur')};`);add(`input int InpMinDurationUnit = ${uc(I.minDurUnit)};`);
+ add(`input double InpMaxSL = ${F('maxSL_on','maxSL')};`);add(`input double InpMinSL = ${F('minSL_on','minSL')};`);add(`input double InpMaxTP = ${F('maxTP_on','maxTP')};`);add(`input double InpMinTP = ${F('minTP_on','minTP')};`);
+ add(`input double InpCloseAtProfit = ${I.closePL_on?N('closeProfit',0):0};`);add(`input double InpCloseAtLoss = ${I.closePL_on?N('closeLoss',0):0};`);add(`input double InpPriceTooClose = ${F('tooClose_on','tooClose')};`);
+ add(`input int InpLotMode = ${I.lotMode==='martingale'?1:I.lotMode==='custom'?2:0};`);add(`input double InpMMStart = ${N('mmStart',0.1)};`);add(`input double InpMMProfitFactor = ${N('mmProfitF',1)};`);add(`input double InpMMLossFactor = ${N('mmLossF',2)};`);
+ add(`input bool InpMMRestartProfit = ${B(I.mmRestartProfit!==false)};`);add(`input bool InpMMRestartLoss = ${B(I.mmRestartLoss)};`);add(`input int InpMMRestartLosses = ${I.mmLossN_on?N('mmLossN',0):0};`);add(`input int InpMMRestartProfits = ${I.mmProfitN_on?N('mmProfitN',0):0};`);
+ add(`input bool InpFreshOnly = ${B(I.freshOnly!==false)};`);add(`input bool InpStrengthOn = ${B(I.str_on)};`);add(`input int InpStrMAPeriod = ${N('strMA',20)};`);add(`input int InpStrMAMethod = ${I.strMethod==='SMA'?0:1};`);add(`input int InpStrBars = ${N('strBars',3)};`);add(`input double InpStrFullATR = ${N('strFull',0.25)};`);
+ add(`input double InpFlatBelow = ${N('strFlat',15)};`);add(`input double InpWeakBelow = ${N('strWeak',40)};`);add(`input double InpStrongFrom = ${N('strStrong',70)};`);add(`input bool InpStrBlockFlat = ${B(I.strBlockFlat!==false)};`);add(`input int InpStrMinLevel = ${Math.max(0,['None','Weak','Moderate','Strong'].indexOf(I.strMin))};`);add(`input bool InpStrDirMatch = ${B(I.strDirMatch)};`);add(`input bool InpStrShow = ${B(I.strShow!==false)};`);}
+
+ add('');
+ add('int g_indicatorHandles['+Math.max(1,sideSpecs.length)+'];');add('int g_indicatorBuffers['+Math.max(1,sideSpecs.length)+'];');add('');
+ add('double NormalizeVolume(double lots)');add('{');add('  double vmin=SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MIN), vmax=SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MAX), step=SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_STEP);');add('  if(step<=0.0) return 0.0;');add('  if(lots<vmin) return 0.0;');add('  lots=MathMin(vmax,lots);');add('  lots=MathFloor(lots/step+1e-9)*step;');add('  int digits=0; double testStep=step; while(digits<8 && MathAbs(testStep-MathRound(testStep))>1e-8) { testStep*=10.0; digits++; }');add('  return NormalizeDouble(lots,digits);');add('}');
+ add('double CalculateLots(const int slPts)');add('{');add('  double basis=InpSizeFromEquity?AccountInfoDouble(ACCOUNT_EQUITY):AccountInfoDouble(ACCOUNT_BALANCE);');add('  double raw=InpFixedLots;');add('  if(InpUseProportionalLots) { if(InpAccountAmountForSizing<=0.0) return 0.0; raw=(basis/InpAccountAmountForSizing)*InpLotsPerAccountAmount; }');add('  else if(InpRiskPercent>0.0 && InpRiskPercent<=100.0 && InpUseRiskPercent) { double tickSize=SymbolInfoDouble(_Symbol,SYMBOL_TRADE_TICK_SIZE), tickValue=SymbolInfoDouble(_Symbol,SYMBOL_TRADE_TICK_VALUE); double stopPts=MathMax(slPts,(int)SymbolInfoInteger(_Symbol,SYMBOL_TRADE_STOPS_LEVEL)); double distance=stopPts*_Point; if(distance<=0.0 || tickSize<=0.0 || tickValue<=0.0) return 0.0; double riskMoney=basis*InpRiskPercent/100.0; raw=riskMoney/((distance/tickSize)*tickValue); }');add('  if(InpUseRiskPercent && raw<SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MIN)) return 0.0;');add('  return NormalizeVolume(raw);');add('}');add('');
+ add('bool ReadIndicator(const int id,const int shift,double &value)');add('{');add('  if(id<0 || id>=ArraySize(g_indicatorHandles) || g_indicatorHandles[id]==INVALID_HANDLE) return false;');add('  double data[]; ArraySetAsSeries(data,true);');add('  if(CopyBuffer(g_indicatorHandles[id],g_indicatorBuffers[id],shift,1,data)!=1) return false;');add('  value=data[0]; return (value!=EMPTY_VALUE && MathIsValidNumber(value));');add('}');
+ // replace the convenience call with a value-returning wrapper so a failed buffer read never masquerades as a signal
+ add('double ReadIndicatorValue(const int id,const int shift) { double v=0.0; if(!ReadIndicator(id,shift,v)) return EMPTY_VALUE; return v; }');
+ add('');
+ add('int CountOurPositions();');add('int CountOurPositionsByType(const ENUM_POSITION_TYPE type);');add('double OurFloatingProfit();');
+ add('double CandlePatternValue(const string pattern,const int shift) { double o=iOpen(_Symbol,_Period,shift), c=iClose(_Symbol,_Period,shift), h=iHigh(_Symbol,_Period,shift), l=iLow(_Symbol,_Period,shift); double body=MathAbs(c-o), range=h-l; if(pattern=="Bullish candle") return c>o?1.0:0.0; if(pattern=="Bearish candle") return c<o?1.0:0.0; if(pattern=="Doji") return (range>0.0 && body/range<=0.1)?1.0:0.0; if(pattern=="Bullish engulfing") { double po=iOpen(_Symbol,_Period,shift+1), pc=iClose(_Symbol,_Period,shift+1); return (c>o && pc<po && o<=pc && c>=po)?1.0:0.0; } if(pattern=="Bearish engulfing") { double po=iOpen(_Symbol,_Period,shift+1), pc=iClose(_Symbol,_Period,shift+1); return (c<o && pc>po && o>=pc && c<=po)?1.0:0.0; } if(pattern=="Pin bar") { double upper=h-MathMax(o,c), lower=MathMin(o,c)-l; return (range>0.0 && MathMax(upper,lower)>=body*2.0 && body/range<=0.35)?1.0:0.0; } return 0.0; }');
+ add('bool FindSwings(const bool highs,const int shift,const int strength,const int lookback,int &b1,int &b2)');
+ add('{');
+ add('  b1=-1; b2=-1;');
+ add('  int maxBar=shift+lookback; int bars=Bars(_Symbol,_Period);');
+ add('  if(maxBar+strength>=bars) maxBar=bars-strength-1;');
+ add('  for(int i=shift+strength;i<=maxBar;i++)');
+ add('  {');
+ add('    double p=highs?iHigh(_Symbol,_Period,i):iLow(_Symbol,_Period,i);');
+ add('    bool ok=true;');
+ add('    for(int k=1;k<=strength && ok;k++)');
+ add('    {');
+ add('      double a=highs?iHigh(_Symbol,_Period,i-k):iLow(_Symbol,_Period,i-k);');
+ add('      double b=highs?iHigh(_Symbol,_Period,i+k):iLow(_Symbol,_Period,i+k);');
+ add('      if(highs) { if(a>p || b>p) ok=false; } else { if(a<p || b<p) ok=false; }');
+ add('    }');
+ add('    if(ok) { if(b1<0) b1=i; else { b2=i; return true; } }');
+ add('  }');
+ add('  return false;');
+ add('}');
+ add('double AutoTrendValue(const bool upper,const int shift,const int strength,const int lookback,const bool draw,const int slopeMode)');
+ add('{');
+ add('  string nm=upper?"EAB_TL_Upper":"EAB_TL_Lower";');
+ add('  int b1,b2;');
+ add('  if(!FindSwings(upper,shift,strength,lookback,b1,b2)) { if(shift==1) ObjectDelete(0,nm); return EMPTY_VALUE; }');
+ add('  double p1=upper?iHigh(_Symbol,_Period,b1):iLow(_Symbol,_Period,b1);');
+ add('  double p2=upper?iHigh(_Symbol,_Period,b2):iLow(_Symbol,_Period,b2);');
+ add('  datetime t1=iTime(_Symbol,_Period,b1), t2=iTime(_Symbol,_Period,b2), tn=iTime(_Symbol,_Period,shift);');
+ add('  if(t1==t2) return EMPTY_VALUE;');
+ add('  double slope=(p1-p2)/(double)(t1-t2);');
+ add('  if(slopeMode==1 && slope>=0.0) { if(shift==1) ObjectDelete(0,nm); return EMPTY_VALUE; }');add('  if(slopeMode==2 && slope<=0.0) { if(shift==1) ObjectDelete(0,nm); return EMPTY_VALUE; }');add('  double v=p1+slope*(double)(tn-t1);');
+ add('  if(shift==1)');
+ add('  {');
+ add('    if(draw)');
+ add('    {');
+ add('      if(ObjectFind(0,nm)<0) ObjectCreate(0,nm,OBJ_TREND,0,t2,p2,t1,p1);');
+ add('      ObjectSetInteger(0,nm,OBJPROP_TIME,0,t2); ObjectSetDouble(0,nm,OBJPROP_PRICE,0,p2);');
+ add('      ObjectSetInteger(0,nm,OBJPROP_TIME,1,t1); ObjectSetDouble(0,nm,OBJPROP_PRICE,1,p1);');
+ add('      ObjectSetInteger(0,nm,OBJPROP_RAY_RIGHT,true); ObjectSetInteger(0,nm,OBJPROP_COLOR,upper?clrTomato:clrDodgerBlue);');
+ add('      ObjectSetInteger(0,nm,OBJPROP_SELECTABLE,false);');
+ add('    }');
+ add('    else ObjectDelete(0,nm);');
+ add('  }');
+ add('  return v;');
+ add('}');
+add('bool g_buyArmed=false, g_sellArmed=false;');
+ add('int g_strMA=INVALID_HANDLE, g_strATR=INVALID_HANDLE;');
+ add('double g_strPct=0.0; int g_strDir=0; string g_strLabel="";');
+ add('bool UpdateStrength()');
+ add('{');
+ add('  if(!InpStrengthOn) return true;');
+ add('  if(g_strMA==INVALID_HANDLE) g_strMA=iMA(_Symbol,_Period,InpStrMAPeriod,0,(InpStrMAMethod==1)?MODE_EMA:MODE_SMA,PRICE_CLOSE);');
+ add('  if(g_strATR==INVALID_HANDLE) g_strATR=iATR(_Symbol,_Period,14);');
+ add('  double ma[], atr[]; ArraySetAsSeries(ma,true); ArraySetAsSeries(atr,true);');
+ add('  int n=(int)MathMax(1,InpStrBars);');
+ add('  if(CopyBuffer(g_strMA,0,1,n+1,ma)<n+1 || CopyBuffer(g_strATR,0,1,1,atr)<1 || atr[0]<=0.0) { g_strLabel=""; return false; }');
+ add('  double slope=(ma[0]-ma[n])/n;');
+ add('  double full=MathMax(0.0001,InpStrFullATR)*atr[0];');
+ add('  g_strPct=MathMin(100.0,MathAbs(slope)/full*100.0);');
+ add('  g_strDir=(slope>0.0)?1:((slope<0.0)?-1:0);');
+ add('  if(g_strPct<InpFlatBelow) g_strLabel="CONSOLIDATION"; else if(g_strPct<InpWeakBelow) g_strLabel="Weak"; else if(g_strPct<InpStrongFrom) g_strLabel="Moderate"; else g_strLabel="Strong";');
+ add('  if(InpStrShow)');
+ add('  {');
+ add('    string nm=StringFormat("%s(%d) %s",(InpStrMAMethod==1)?"EMA":"SMA",InpStrMAPeriod,StringSubstr(EnumToString(_Period),7));');
+ add('    if(g_strLabel=="CONSOLIDATION") Comment(StringFormat("%s\\nCONSOLIDATION - the average is flat (strength %.0f%%)%s",nm,g_strPct,InpStrBlockFlat?"\\nThe EA will not trade while it is flat.":""));');
+ add('    else Comment(StringFormat("%s\\nDirection: %s\\nSignal strength: %.0f%% (%s)",nm,(g_strDir>0)?"UP":"DOWN",g_strPct,g_strLabel));');
+ add('  }');
+ add('  return true;');
+ add('}');
+ add('bool StrengthAllows(const ENUM_ORDER_TYPE type)');
+ add('{');
+ add('  if(!InpStrengthOn) return true;');
+ add('  if(g_strLabel=="") return false;');
+ add('  if(InpStrBlockFlat && g_strPct<InpFlatBelow) return false;');
+ add('  double minPct=0.0;');
+ add('  if(InpStrMinLevel==1) minPct=InpFlatBelow; else if(InpStrMinLevel==2) minPct=InpWeakBelow; else if(InpStrMinLevel==3) minPct=InpStrongFrom;');
+ add('  if(g_strPct<minPct) return false;');
+ add('  if(InpStrDirMatch) { if(type==ORDER_TYPE_BUY && g_strDir<=0) return false; if(type==ORDER_TYPE_SELL && g_strDir>=0) return false; }');
+ add('  return true;');
+ add('}');
+ add('string StrengthText()');
+ add('{');
+ add('  if(!InpStrengthOn || g_strLabel=="") return "";');
+ add('  return StringFormat(" | strength %.0f%% (%s)",g_strPct,g_strLabel);');
+ add('}');
+ add('double PU(const double v) { return InpUsePips ? v*((_Digits==3 || _Digits==5)?10.0:1.0) : v; }');
+ add('int SecondsOf(const int n,const int unit) { if(unit==0) return n*PeriodSeconds(_Period); if(unit==1) return n*60; return n*3600; }');
+ add('datetime g_lastOpenTime=0, g_lastCloseTime=0;');
+ add('double g_mmLots=0.0; int g_mmLossStreak=0, g_mmWinStreak=0;');
+ add('double MartingaleLots() { if(g_mmLots<=0.0) g_mmLots=InpMMStart; return g_mmLots; }');
+ add('void MartingaleUpdate(const double result)');
+ add('{');
+ add('  if(g_mmLots<=0.0) g_mmLots=InpMMStart;');
+ add('  if(result>0.0)');
+ add('  {');
+ add('    g_mmWinStreak++; g_mmLossStreak=0; g_mmLots*=InpMMProfitFactor;');
+ add('    if(InpMMRestartProfit || (InpMMRestartProfits>0 && g_mmWinStreak>=InpMMRestartProfits)) { g_mmLots=InpMMStart; g_mmWinStreak=0; }');
+ add('  }');
+ add('  else if(result<0.0)');
+ add('  {');
+ add('    g_mmLossStreak++; g_mmWinStreak=0; g_mmLots*=InpMMLossFactor;');
+ add('    if(InpMMRestartLoss || (InpMMRestartLosses>0 && g_mmLossStreak>=InpMMRestartLosses)) { g_mmLots=InpMMStart; g_mmLossStreak=0; }');
+ add('  }');
+ add('}');
+ add('void OnTradeTransaction(const MqlTradeTransaction &trans,const MqlTradeRequest &request,const MqlTradeResult &result)');
+ add('{');
+ add('  if(trans.type!=TRADE_TRANSACTION_DEAL_ADD) return;');
+ add('  if(!HistoryDealSelect(trans.deal)) return;');
+ add('  if(HistoryDealGetInteger(trans.deal,DEAL_MAGIC)!=InpMagicNumber) return;');
+ add('  if(HistoryDealGetString(trans.deal,DEAL_SYMBOL)!=_Symbol) return;');
+ add('  if((ENUM_DEAL_ENTRY)HistoryDealGetInteger(trans.deal,DEAL_ENTRY)!=DEAL_ENTRY_OUT) return;');
+ add('  g_lastCloseTime=TimeCurrent();');
+ add('  if(InpLotMode==1) MartingaleUpdate(HistoryDealGetDouble(trans.deal,DEAL_PROFIT)+HistoryDealGetDouble(trans.deal,DEAL_SWAP)+HistoryDealGetDouble(trans.deal,DEAL_COMMISSION));');
+ add('}');
+ add('void ClampStops(int &slPts,int &tpPts)');
+ add('{');
+ add('  if(slPts>0) { if(InpMaxSL>0.0 && slPts>(int)PU(InpMaxSL)) slPts=(int)PU(InpMaxSL); if(InpMinSL>0.0 && slPts<(int)PU(InpMinSL)) slPts=(int)PU(InpMinSL); }');
+ add('  if(tpPts>0) { if(InpMaxTP>0.0 && tpPts>(int)PU(InpMaxTP)) tpPts=(int)PU(InpMaxTP); if(InpMinTP>0.0 && tpPts<(int)PU(InpMinTP)) tpPts=(int)PU(InpMinTP); }');
+ add('}');
+ add('bool AdvancedEntryAllowed(const ENUM_ORDER_TYPE type)');
+ add('{');
+ add('  if(!StrengthAllows(type)) return false;');add('  ENUM_POSITION_TYPE pt=(type==ORDER_TYPE_BUY)?POSITION_TYPE_BUY:POSITION_TYPE_SELL;');
+ add('  ENUM_POSITION_TYPE opp=(pt==POSITION_TYPE_BUY)?POSITION_TYPE_SELL:POSITION_TYPE_BUY;');
+ add('  if(!InpAllowHedging && CountOurPositionsByType(opp)>0) return false;');
+ add('  if(pt==POSITION_TYPE_BUY && InpMaxLongTrades>0 && CountOurPositionsByType(pt)>=InpMaxLongTrades) return false;');
+ add('  if(pt==POSITION_TYPE_SELL && InpMaxShortTrades>0 && CountOurPositionsByType(pt)>=InpMaxShortTrades) return false;');
+ add('  if(InpNextTradeAfter>0)');
+ add('  {');
+ add('    datetime ref=InpNextTradeFromClose?g_lastCloseTime:g_lastOpenTime;');
+ add('    if(ref>0 && TimeCurrent()-ref<SecondsOf(InpNextTradeAfter,InpNextTradeUnit)) return false;');
+ add('  }');
+ add('  if(InpPriceTooClose>0.0)');
+ add('  {');
+ add('    double minD=PU(InpPriceTooClose)*_Point; double px=SymbolInfoDouble(_Symbol,(type==ORDER_TYPE_BUY)?SYMBOL_ASK:SYMBOL_BID);');
+ add('    for(int i=PositionsTotal()-1;i>=0;i--)');
+ add('    {');
+ add('      ulong t=PositionGetTicket(i); if(t==0) continue;');
+ add('      if(PositionGetString(POSITION_SYMBOL)!=_Symbol || (long)PositionGetInteger(POSITION_MAGIC)!=InpMagicNumber) continue;');
+ add('      if((ENUM_POSITION_TYPE)PositionGetInteger(POSITION_TYPE)!=pt) continue;');
+ add('      if(MathAbs(PositionGetDouble(POSITION_PRICE_OPEN)-px)<minD) return false;');
+ add('    }');
+ add('  }');
+ add('  return true;');
+ add('}');
+ add('void CloseAllOurPositions()');
+ add('{');
+ add('  for(int i=PositionsTotal()-1;i>=0;i--)');
+ add('  {');
+ add('    ulong t=PositionGetTicket(i); if(t==0) continue;');
+ add('    if(PositionGetString(POSITION_SYMBOL)!=_Symbol || (long)PositionGetInteger(POSITION_MAGIC)!=InpMagicNumber) continue;');
+ add('    trade.PositionClose(t);');
+ add('  }');
+ add('}');
+ add('void AdvancedTickChecks()');
+ add('{');
+ add('  if(InpMaxDuration>0)');
+ add('  {');
+ add('    for(int i=PositionsTotal()-1;i>=0;i--)');
+ add('    {');
+ add('      ulong t=PositionGetTicket(i); if(t==0) continue;');
+ add('      if(PositionGetString(POSITION_SYMBOL)!=_Symbol || (long)PositionGetInteger(POSITION_MAGIC)!=InpMagicNumber) continue;');
+ add('      if(TimeCurrent()-(datetime)PositionGetInteger(POSITION_TIME)>=SecondsOf(InpMaxDuration,InpMaxDurationUnit)) trade.PositionClose(t);');
+ add('    }');
+ add('  }');
+ add('  if(InpCloseAtProfit>0.0 || InpCloseAtLoss>0.0)');
+ add('  {');
+ add('    double pr=OurFloatingProfit();');
+ add('    if((InpCloseAtProfit>0.0 && pr>=InpCloseAtProfit) || (InpCloseAtLoss>0.0 && pr<=-InpCloseAtLoss)) CloseAllOurPositions();');
+ add('  }');
+ add('}');
+ add('void ManageOpenPositions()');
+ add('{');
+ add('  if(InpLongTrailPips<=0 && InpShortTrailPips<=0 && InpBreakEvenTriggerPoints<=0) return;');
+ add('  MqlTick q; if(!SymbolInfoTick(_Symbol,q)) return;');
+ add('  double beTrig=PU(InpBreakEvenTriggerPoints), beOff=PU(InpBreakEvenOffsetPoints);');
+ add('  for(int i=PositionsTotal()-1;i>=0;i--)');
+ add('  {');
+ add('    ulong t=PositionGetTicket(i); if(t==0) continue;');
+ add('    if(PositionGetString(POSITION_SYMBOL)!=_Symbol || (long)PositionGetInteger(POSITION_MAGIC)!=InpMagicNumber) continue;');
+ add('    ENUM_POSITION_TYPE ty=(ENUM_POSITION_TYPE)PositionGetInteger(POSITION_TYPE);');
+ add('    double open=PositionGetDouble(POSITION_PRICE_OPEN), sl=PositionGetDouble(POSITION_SL), tp=PositionGetDouble(POSITION_TP), nextSL=sl;');
+ add('    if(ty==POSITION_TYPE_BUY)');
+ add('    {');
+ add('      double pts=(q.bid-open)/_Point;');
+ add('      if(beTrig>0.0 && pts>=beTrig) { double be=NormalizeDouble(open+beOff*_Point,_Digits); if(nextSL==0.0 || be>nextSL) nextSL=be; }');
+ add('      if(InpLongTrailPips>0)');
+ add('      {');
+ add('        double dist=PU(InpLongTrailPips), step=PU(InpLongTrailStep);');
+ add('        double tr=NormalizeDouble(q.bid-dist*_Point,_Digits);');
+ add('        if(pts>dist && (InpLongTrailBE<0 || tr>=open+PU(InpLongTrailBE)*_Point) && (nextSL==0.0 || tr>nextSL+step*_Point)) nextSL=tr;');
+ add('      }');
+ add('    }');
+ add('    else');
+ add('    {');
+ add('      double pts=(open-q.ask)/_Point;');
+ add('      if(beTrig>0.0 && pts>=beTrig) { double be=NormalizeDouble(open-beOff*_Point,_Digits); if(nextSL==0.0 || be<nextSL) nextSL=be; }');
+ add('      if(InpShortTrailPips>0)');
+ add('      {');
+ add('        double dist=PU(InpShortTrailPips), step=PU(InpShortTrailStep);');
+ add('        double tr=NormalizeDouble(q.ask+dist*_Point,_Digits);');
+ add('        if(pts>dist && (InpShortTrailBE<0 || tr<=open-PU(InpShortTrailBE)*_Point) && (nextSL==0.0 || tr<nextSL-step*_Point)) nextSL=tr;');
+ add('      }');
+ add('    }');
+ add('    if(nextSL!=sl && nextSL>0.0) trade.PositionModify(t,nextSL,tp);');
+ add('  }');
+ add('}');
+ if(strategy.inputs.lotMode==='custom'&&String(strategy.inputs.mmCode||'').includes('MM_Size'))String(strategy.inputs.mmCode).split('\n').forEach(l=>add(l));else add('double MM_Size() { return 0.1; }');
+ if(strategy.inputs.custFn_on&&strategy.inputs.custFn)String(strategy.inputs.custFn).split('\n').forEach(l=>add(l));
+ add('void DrawLevel(const string name,const double price,const color clr)');
+ add('{');
+ add('  if(ObjectFind(0,name)<0) ObjectCreate(0,name,OBJ_HLINE,0,0,price);');
+ add('  ObjectSetDouble(0,name,OBJPROP_PRICE,price); ObjectSetInteger(0,name,OBJPROP_COLOR,clr); ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);');
+ add('}');
+ add('double SupportResistanceValue(const string level,const int shift,const int interval,const string unit,const bool draw)');
+ add('{');
+ add('  int start=shift+1, count=(int)MathMax(1,interval); int ps=PeriodSeconds(_Period);');
+ add('  if((unit=="Hours" || unit=="Days") && ps<=0) return EMPTY_VALUE;');
+ add('  if(unit=="Hours") count=(int)MathMax(1,MathCeil((double)interval*3600.0/ps)); else if(unit=="Days") count=(int)MathMax(1,MathCeil((double)interval*86400.0/ps));');
+ add('  double v=EMPTY_VALUE;');
+ add('  if(level=="Resistance") { int ix=iHighest(_Symbol,_Period,MODE_HIGH,count,start); if(ix>=0) v=iHigh(_Symbol,_Period,ix); }');
+ add('  else { int ix=iLowest(_Symbol,_Period,MODE_LOW,count,start); if(ix>=0) v=iLow(_Symbol,_Period,ix); }');
+ add('  if(draw && shift==1 && v!=EMPTY_VALUE) DrawLevel("EAB_"+level,v,level=="Resistance"?clrTomato:clrDodgerBlue);');
+ add('  return v;');
+ add('}');
+ add('double TrendlineValue(const bool upper,const int shift)');
+ add('{');
+ add('  datetime tm=iTime(_Symbol,_Period,shift); if(tm<=0) return EMPTY_VALUE;');
+ add('  double best=upper?-1.0e100:1.0e100; bool found=false;');
+ add('  int total=ObjectsTotal(0,-1,-1);');
+ add('  for(int i=0;i<total;i++)');
+ add('  {');
+ add('    string n=ObjectName(0,i,-1,-1);');
+ add('    if(StringFind(n,"EAB_")==0) continue;');
+ add('    ENUM_OBJECT t=(ENUM_OBJECT)ObjectGetInteger(0,n,OBJPROP_TYPE);');
+ add('    double v=EMPTY_VALUE;');
+ add('    if(t==OBJ_HLINE) v=ObjectGetDouble(0,n,OBJPROP_PRICE);');
+ add('    else if(t==OBJ_TREND || t==OBJ_TRENDBYANGLE) { ResetLastError(); v=ObjectGetValueByTime(0,n,tm,0); if(GetLastError()!=0) continue; }');
+ add('    else continue;');
+ add('    if(v==EMPTY_VALUE || !MathIsValidNumber(v) || v<=0.0) continue;');
+ add('    if(!found || (upper?v>best:v<best)) { best=v; found=true; }');
+ add('  }');
+ add('  return found?best:EMPTY_VALUE;');
+ add('}');
+ add('double TimeOfDayValue(const int shift) { MqlDateTime dt; datetime t=iTime(_Symbol,_Period,shift); if(t<=0) return EMPTY_VALUE; TimeToStruct(t,dt); return (double)dt.hour+(double)dt.min/60.0; }');
+ add('double TradeMetricValue(const string metric) { if(metric=="Open positions") return (double)CountOurPositions(); if(metric=="Open buy positions") return (double)CountOurPositionsByType(POSITION_TYPE_BUY); if(metric=="Open sell positions") return (double)CountOurPositionsByType(POSITION_TYPE_SELL); if(metric=="Floating profit") return OurFloatingProfit(); return EMPTY_VALUE; }');
+ add('bool ReadSideValue(const int conditionId,const bool rightSide,const int shift,double &value)');add('{');add('  switch(conditionId)');add('  {');
+ compiled.forEach((it,index)=>{add(`    case ${index}:`);for(const [isRight,side] of [[false,it.c.left],[true,it.c.right]]){const v=isRight?it.r:it.l;add(`      if(rightSide==${isRight?'true':'false'}) {`);if(v.kind==='indicator')add(`        value=ReadIndicatorValue(${Number(v.expr.match(/\((\d+),/)[1])},shift); return value!=EMPTY_VALUE;`);else if(v.kind==='price')add(`        value=${v.expr}; return MathIsValidNumber(value);`);else if(v.kind==='numeric')add(`        value=${v.expr}; return true;`);else if(v.kind==='expression')add(`        value=${v.expr}; return (value!=EMPTY_VALUE && MathIsValidNumber(value));`);else add('        return false;');add('      }');}add('      return false;');});
+ add('  }');add('  return false;');add('}');add('');
+ add('bool EvalCondition(const int id,const string op)');add('{');add('  double l0=0.0,r0=0.0,l1=0.0,r1=0.0;');add('  if(op=="pointing up" || op=="pointing down") { if(!ReadSideValue(id,false,1,l0) || !ReadSideValue(id,false,2,l1)) return false; return (op=="pointing up")?(l0>l1):(l0<l1); }');add('  if(op=="pointing up live" || op=="pointing down live") { if(!ReadSideValue(id,false,0,l0) || !ReadSideValue(id,false,1,l1)) return false; return (op=="pointing up live")?(l0>l1):(l0<l1); }');add('  if(op=="breaks above" || op=="breaks below" || op=="crosses above live" || op=="crosses below live") { if(!ReadSideValue(id,false,0,l0) || !ReadSideValue(id,true,0,r0) || !ReadSideValue(id,false,1,l1) || !ReadSideValue(id,true,1,r1)) return false; return (op=="breaks above" || op=="crosses above live")?(l1<=r1 && l0>r0):(l1>=r1 && l0<r0); }');add('  // Evaluate completed candles: shift 1 is the latest closed bar; shift 2 is its predecessor.');add('  if(!ReadSideValue(id,false,1,l0) || !ReadSideValue(id,true,1,r0)) return false;');add('  if(op=="crosses above" || op=="crosses below" || op=="close over" || op=="close under") { if(!ReadSideValue(id,false,2,l1) || !ReadSideValue(id,true,2,r1)) return false; }');add('  if(op=="crosses above" || op=="close over") return (l1<=r1 && l0>r0);');add('  if(op=="crosses below" || op=="close under") return (l1>=r1 && l0<r0);');add('  if(op=="closes above" || op=="is above" || op=="is greater than") return l0>r0;');add('  if(op=="closes below" || op=="is below" || op=="is less than") return l0<r0;');add('  if(op=="is greater than or equal" || op==">=") return l0>=r0;');add('  if(op=="is less than or equal" || op=="<=") return l0<=r0;');add('  if(op=="is equal to") return MathAbs(l0-r0)<=_Point*0.1;');add('  if(op=="is not equal to") return MathAbs(l0-r0)>_Point*0.1;');add('  return false;');add('}');add('');
+ function groupExpr(key,mode){const groups=strategy.blocks[key]||[];function nodeExpr(node){const terms=(node.items||[]).map(it=>{if(it.type==='group')return nodeExpr(it);const c=it.condition||it;const ix=compiled.findIndex(x=>x.key===key&&x.c===c);return ix<0?'false':`EvalCondition(${ix},\"${esc(c.operator||'is above')}\")`;});if(!terms.length)return 'false';return '('+terms.join((node.join||'AND')==='OR'?' || ':' && ')+')';}if(mode==='chains'){const ch=[];let cur=null;groups.forEach((g,i)=>{const e=nodeExpr(g);if(cur&&(groups[i-1].joinToNext||'OR')==='AND'){cur.expr+=' && '+e}else{cur={expr:e,g};ch.push(cur)}});return ch}if(!groups.length)return 'false';let expr=nodeExpr(groups[0]);for(let i=1;i<groups.length;i++)expr+=((groups[i-1].joinToNext||'OR')==='OR'?' || ':' && ')+nodeExpr(groups[i]);return '('+expr+')';}
+ const pv=(v,d)=>(v===undefined||v===null||String(v).trim()===''||!Number.isFinite(Number(v)))?d:String(Number(v));
+for(const key of ['closeBuy','closeSell']){const ty=key==='closeBuy'?'POSITION_TYPE_BUY':'POSITION_TYPE_SELL';add(`bool RunClose_${key}()`);add('{');add('  bool fired=false;');groupExpr(key,'chains').forEach((c,ix)=>{const pips=Number(c.g.pips)>0?Number(c.g.pips):0;const empty=!JSON.stringify(c.g.items||[]).includes('"condition"');const pct=Math.min(100,Math.max(1,Number(c.g.lotPct)||100));const pure=empty&&pips>0;add(`  if(${pure?'true':c.expr}) { ${pure?'':'fired=true; '}ClosePositions(${ty},${pct},${pips},${c.g.pipUnit==='points'?'false':'true'},${ix}); }`)});add('  return fired;');add('}');}
+for(const key of ['buy','sell']){add(`bool Signal_${key}(double &sl,double &tp,double &lot)`);add('{');groupExpr(key,'chains').forEach(c=>add(`  if(${c.expr}) { sl=-1; tp=-1; lot=100; return true; }`));add('  return false;');add('}');}add('');
+ add('int CountOurPositionsByType(const ENUM_POSITION_TYPE type) { int n=0; for(int i=PositionsTotal()-1;i>=0;i--) { ulong t=PositionGetTicket(i); if(t>0 && PositionGetString(POSITION_SYMBOL)==_Symbol && (long)PositionGetInteger(POSITION_MAGIC)==InpMagicNumber && (ENUM_POSITION_TYPE)PositionGetInteger(POSITION_TYPE)==type) n++; } return n; }');
+ add('double OurFloatingProfit() { double p=0.0; for(int i=PositionsTotal()-1;i>=0;i--) { ulong t=PositionGetTicket(i); if(t>0 && PositionGetString(POSITION_SYMBOL)==_Symbol && (long)PositionGetInteger(POSITION_MAGIC)==InpMagicNumber) p+=PositionGetDouble(POSITION_PROFIT)+PositionGetDouble(POSITION_SWAP); } return p; }');
+ add('bool HasPosition(const ENUM_POSITION_TYPE type)');add('{');add('  for(int i=PositionsTotal()-1;i>=0;i--) { ulong ticket=PositionGetTicket(i); if(ticket==0) continue; if(PositionGetString(POSITION_SYMBOL)!=_Symbol) continue; if((long)PositionGetInteger(POSITION_MAGIC)!=InpMagicNumber) continue; if((ENUM_POSITION_TYPE)PositionGetInteger(POSITION_TYPE)==type) return true; }');add('  return false;');add('}');
+ add('void ClosePositions(const ENUM_POSITION_TYPE type,const double pct,const double minProfit,const bool unitPips,const int blk)');
+ add('{');
+ add('  static datetime lastBar[32]; int bi=blk%32; datetime cbar=iTime(_Symbol,_Period,0);');
+ add('  if(minProfit<=0.0 && pct<100.0) { if(lastBar[bi]==cbar) return; lastBar[bi]=cbar; }');
+ add('  for(int i=PositionsTotal()-1;i>=0;i--)');
+ add('  {');
+ add('    ulong ticket=PositionGetTicket(i); if(ticket==0) continue;');
+ add('    if(PositionGetString(POSITION_SYMBOL)!=_Symbol) continue;');
+ add('    if((long)PositionGetInteger(POSITION_MAGIC)!=InpMagicNumber) continue;');
+ add('    if((ENUM_POSITION_TYPE)PositionGetInteger(POSITION_TYPE)!=type) continue;');
+ add('    if(InpMinDuration>0 && TimeCurrent()-(datetime)PositionGetInteger(POSITION_TIME)<SecondsOf(InpMinDuration,InpMinDurationUnit)) continue;');
+ add('    string gv="EAB_"+IntegerToString((long)ticket)+"_"+IntegerToString(blk)+"_"+IntegerToString((int)type);');
+ add('    if(minProfit>0.0)');
+ add('    {');
+ add('      if(GlobalVariableCheck(gv)) continue;');
+ add('      double openP=PositionGetDouble(POSITION_PRICE_OPEN);');
+ add('      double cur=(type==POSITION_TYPE_BUY)?SymbolInfoDouble(_Symbol,SYMBOL_BID):SymbolInfoDouble(_Symbol,SYMBOL_ASK);');
+ add('      double pts=((type==POSITION_TYPE_BUY)?(cur-openP):(openP-cur))/_Point;');
+ add('      double need=minProfit*(unitPips?((_Digits==3 || _Digits==5)?10.0:1.0):1.0);');
+ add('      if(pts<need) continue;');
+ add('    }');
+ add('    double vol=PositionGetDouble(POSITION_VOLUME);');
+ add('    double part=(pct>=100.0)?vol:NormalizeVolume(vol*pct/100.0);');
+ add('    if(part<=0.0) { if(minProfit>0.0) GlobalVariableSet(gv,1.0); continue; }');
+ add('    bool ok=(part>=vol)?trade.PositionClose(ticket):trade.PositionClosePartial(ticket,part);');
+ add('    if(ok && minProfit>0.0) GlobalVariableSet(gv,1.0);');
+ add('    if(ok) NotifyTrade(StringFormat("%s position closed (%.0f%%)",_Symbol,pct));');
+ add('  }');
+ add('}');
+ add('int CountOurPositions() { int n=0; for(int i=PositionsTotal()-1;i>=0;i--) { ulong t=PositionGetTicket(i); if(t>0 && PositionGetString(POSITION_SYMBOL)==_Symbol && (long)PositionGetInteger(POSITION_MAGIC)==InpMagicNumber) n++; } return n; }');
+ add('int g_dayKey=-1; double g_dayStartEquity=0.0;');
+ add('void UpdateDailyBaseline() { MqlDateTime dt; TimeToStruct(TimeCurrent(),dt); int key=dt.year*1000+dt.day_of_year; if(key!=g_dayKey) { g_dayKey=key; g_dayStartEquity=AccountInfoDouble(ACCOUNT_EQUITY); } }');
+ add('bool CanOpenNewTrades() { UpdateDailyBaseline(); if(InpMaxOpenTrades>0 && CountOurPositions()>=InpMaxOpenTrades) return false; MqlTick q; if(!SymbolInfoTick(_Symbol,q)) return false; if(InpMaxSpreadPoints>0 && (q.ask-q.bid)/_Point>PU(InpMaxSpreadPoints)) return false; if(InpDailyLossLimitPercent>0.0 && g_dayStartEquity>0.0) { double loss=(g_dayStartEquity-AccountInfoDouble(ACCOUNT_EQUITY))/g_dayStartEquity*100.0; if(loss>=InpDailyLossLimitPercent) return false; } return true; }');
+ 
+ add('void NotifyTrade(const string message) { if(InpEnableAlerts) Alert(message); if(InpPushNotifications) SendNotification(message); }');
+ add('void OpenPosition(const ENUM_ORDER_TYPE type,const double slOverride,const double tpOverride,const double lotPct)');add('{');add('  static datetime lastBuyBar=0,lastSellBar=0; datetime curBar=iTime(_Symbol,_Period,0);');add('  if(type==ORDER_TYPE_BUY) { if(lastBuyBar==curBar) return; } else { if(lastSellBar==curBar) return; }');add('  if(!CanOpenNewTrades()) return;');add('  int slPts=(slOverride>=0.0)?(int)slOverride:(int)MathRound(PU(InpStopLossPoints)); int tpPts=(tpOverride>=0.0)?(int)tpOverride:(int)MathRound(PU(InpTakeProfitPoints));');
+ add('  ClampStops(slPts,tpPts);');
+ add('  if(!AdvancedEntryAllowed(type)) return;');add('  if(type==ORDER_TYPE_BUY) lastBuyBar=curBar; else lastSellBar=curBar;');
+ add('  double baseLots=(InpLotMode==1)?MartingaleLots():(InpLotMode==2)?MM_Size():CalculateLots(slPts);');
+ add('  double lots=NormalizeVolume(baseLots*lotPct/100.0); if(lots<=0.0) { Print("Invalid calculated volume"); return; }');add('  MqlTick tick; if(!SymbolInfoTick(_Symbol,tick)) return;');add('  double sl=0.0,tp=0.0,price=(type==ORDER_TYPE_BUY?tick.ask:tick.bid);');add('  int digits=(int)SymbolInfoInteger(_Symbol,SYMBOL_DIGITS);');add('  if(slPts>0) { int stopPts=MathMax(slPts,(int)SymbolInfoInteger(_Symbol,SYMBOL_TRADE_STOPS_LEVEL)); sl=NormalizeDouble((type==ORDER_TYPE_BUY?price-stopPts*_Point:price+stopPts*_Point),digits); }');add('  if(tpPts>0) { int stopPts=MathMax(tpPts,(int)SymbolInfoInteger(_Symbol,SYMBOL_TRADE_STOPS_LEVEL)); tp=NormalizeDouble((type==ORDER_TYPE_BUY?price+stopPts*_Point:price-stopPts*_Point),digits); }');add('  trade.SetExpertMagicNumber(InpMagicNumber); trade.SetDeviationInPoints((int)PU(InpSlippagePoints));');add('  if(InpAskConfirm && !MQLInfoInteger(MQL_TESTER)) { if(MessageBox(StringFormat("Open %s %.2f lots on %s?",(type==ORDER_TYPE_BUY?"BUY":"SELL"),lots,_Symbol),"EA confirmation",MB_YESNO)!=IDYES) return; }');
+ add('  bool ok=false; int tries=0;');
+ add('  while(true)');
+ add('  {');
+ add('    ok=(type==ORDER_TYPE_BUY)?trade.Buy(lots,_Symbol,0.0,sl,tp,"EA Builder Buy"):trade.Sell(lots,_Symbol,0.0,sl,tp,"EA Builder Sell");');
+ add('    if(ok || tries>=InpRetryTimes || MQLInfoInteger(MQL_TESTER)) break;');
+ add('    tries++; Sleep(InpRetryWait*1000);');
+ add('  }');
+ add('  if(ok) { g_lastOpenTime=TimeCurrent(); NotifyTrade(StringFormat("%s opened %s %.2f lots%s",_Symbol,(type==ORDER_TYPE_BUY?"BUY":"SELL"),lots,StrengthText())); } else Print("Order failed: ",trade.ResultRetcodeDescription());');add('}');
+ add('datetime g_lastBar=0;');add('const bool g_hasBreak='+((/"(breaks |pointing (up|down) live|crosses (above|below) live)/.test(JSON.stringify(strategy.blocks))||['closeBuy','closeSell'].some(k=>(strategy.blocks[k]||[]).some(g=>Number(g.pips)>0)))?'true':'false')+';');add('bool IsNewBar() { datetime t=iTime(_Symbol,_Period,0); if(t==0 || t==g_lastBar) return false; g_lastBar=t; return true; }');
+ add('int OnInit()');add('{');add('  trade.SetExpertMagicNumber(InpMagicNumber); trade.SetDeviationInPoints((int)PU(InpSlippagePoints));');add('  if(InpUseRiskPercent && (InpRiskPercent<=0.0 || InpRiskPercent>100.0 || InpStopLossPoints<=0)) { Print("Risk sizing requires 0<RiskPercent<=100 and a positive stop loss"); return INIT_PARAMETERS_INCORRECT; }');add('  UpdateDailyBaseline();');add('  for(int i=0;i<ArraySize(g_indicatorHandles);i++) g_indicatorHandles[i]=INVALID_HANDLE;');
+ sideSpecs.forEach(sp=>{add(`  g_indicatorHandles[${sp.id}]=i${sp.kind==='Custom Indicator'?'Custom':sp.kind==='Moving Average'?'MA':sp.kind==='Relative Strength Index'?'RSI':sp.kind==='MACD'?'MACD':sp.kind==='Bollinger Bands'?'Bands':sp.kind==='Average True Range'?'ATR':sp.kind==='Average Directional Movement Index'||sp.kind==='Average Directional Movement'?'ADX':sp.kind==='Commodity Channel Index'?'CCI':sp.kind==='Stochastic Oscillator'?'Stochastic':sp.kind==='Momentum'?'Momentum':sp.kind==='Williams Percent Range'?'WPR':sp.kind==='Accelerator Oscillator'?'AC':sp.kind==='Accumulation / Distribution'?'AD':sp.kind==='Adaptive Moving Average'?'AMA':sp.kind==='Alligator'?'Alligator':sp.kind==='Bears Power'?'BearsPower':sp.kind==='Bulls Power'?'BullsPower':sp.kind==='DeMarker'?'DeMarker':sp.kind==='Envelopes'?'Envelopes':sp.kind==='Force Index'?'Force':sp.kind==='Fractals'?'Fractals':sp.kind==='Ichimoku'?'Ichimoku':sp.kind==='Money Flow Index'?'MFI':sp.kind==='On Balance Volume'?'OBV':sp.kind==='Relative Vigor Index'?'RVI':sp.kind==='Standard Deviation'?'StdDev':sp.kind==='Moving Average of Oscillator'?'OsMA':'SAR'}(_Symbol,${sp.args});`);add(`  g_indicatorBuffers[${sp.id}]=${sp.buffer};`);});
+ if(!sideSpecs.length)add('  // No indicator handles are required by this strategy.');
+ add('  for(int i=0;i<ArraySize(g_indicatorHandles);i++) if(g_indicatorHandles[i]==INVALID_HANDLE) { Print("Failed to create indicator handle ",i); return INIT_FAILED; }');add('  return INIT_SUCCEEDED;');add('}');
+ add('void OnDeinit(const int reason) { Comment(""); if(g_strMA!=INVALID_HANDLE) IndicatorRelease(g_strMA); if(g_strATR!=INVALID_HANDLE) IndicatorRelease(g_strATR); for(int i=0;i<ArraySize(g_indicatorHandles);i++) if(g_indicatorHandles[i]!=INVALID_HANDLE) IndicatorRelease(g_indicatorHandles[i]); }');
+ add('bool CanTradeNow()');
+ add('{');
+ add('  MqlDateTime dt; TimeToStruct(TimeCurrent(),dt); bool dayOK=false;');
+ add('  switch(dt.day_of_week) { case 0: dayOK=InpTradeSunday; break; case 1: dayOK=InpTradeMonday; break; case 2: dayOK=InpTradeTuesday; break; case 3: dayOK=InpTradeWednesday; break; case 4: dayOK=InpTradeThursday; break; case 5: dayOK=InpTradeFriday; break; case 6: dayOK=InpTradeSaturday; break; }');
+ add('  if(!dayOK) return false;');
+ add('  if(InpUseTradingHours)');
+ add('  {');
+ add('    int now=dt.hour*60+dt.min, st=InpStartHour*60+InpStartMinute, en=InpEndHour*60+InpEndMinute;');
+ add('    if(st<=en) { if(now<st || now>=en) return false; } else { if(now<st && now>=en) return false; }');
+ add('  }');
+ add('  return true;');
+ add('}');
+ add('void OnTick()');add('{');add('  ManageOpenPositions();');add('  UpdateStrength();');add('  AdvancedTickChecks();');add('  if(InpTradeOnNewBar && !g_hasBreak && !IsNewBar()) return;');add('  if(Bars(_Symbol,_Period)<10) return;');add('  bool exitBuy=RunClose_closeBuy(), exitSell=RunClose_closeSell();');add('  // close rules run inside RunClose_closeBuy');add('  // close rules run inside RunClose_closeSell');add('  bool entryTimeOK=CanTradeNow();');add('  double s1=-1,t1=-1,l1=100; bool sigB=Signal_buy(s1,t1,l1); bool goB=sigB && (!InpFreshOnly || g_buyArmed); if(!sigB) g_buyArmed=true; else if(InpFreshOnly) g_buyArmed=false; if(entryTimeOK && InpAllowBuy && !exitBuy && !HasPosition(POSITION_TYPE_BUY) && goB) OpenPosition(ORDER_TYPE_BUY,s1,t1,l1);');add('  double s2=-1,t2=-1,l2=100; bool sigS=Signal_sell(s2,t2,l2); bool goS=sigS && (!InpFreshOnly || g_sellArmed); if(!sigS) g_sellArmed=true; else if(InpFreshOnly) g_sellArmed=false; if(entryTimeOK && InpAllowSell && !exitSell && !HasPosition(POSITION_TYPE_SELL) && goS) OpenPosition(ORDER_TYPE_SELL,s2,t2,l2);');add('}');
+ let code=lines.join('\n');
+ const box=document.getElementById('codeOut'); if(box)box.textContent=code;
+ const status=document.getElementById('generatorStatus'); if(status)status.innerHTML=issues.length?`<b>Generation warnings (${issues.length})</b><ul>${issues.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul><p>Unsupported conditions deliberately evaluate to false. Add supported conditions or implement these features before live use.</p>`:(all.length===0?'<b>No trading conditions configured.</b> The EA will not open or close trades until rules are added.':'<b>Generator checks passed for all selected conditions.</b> Compile in MetaEditor and test in Strategy Tester.');
+ lastCode=code;bindSourceButtons();
+ if(issues.length)console.warn('Unsupported EA conditions',issues);
+}
+function copyCode(){if(!lastCode){toast('Tap Generate code first.');return}copyText(lastCode,'Code copied.')}
+const LIB_KEY='mt5eab_strategies',AUTO_KEY='mt5eab_autosave';
+strategy.platform='MetaTrader 5';strategy.kind='Strategy';
+const DEFAULT_STRATEGY_JSON=JSON.stringify(strategy);
+function applyStrategy(obj){const base=()=>JSON.parse(DEFAULT_STRATEGY_JSON);const st=Object.assign(base(),obj||{});st.inputs=Object.assign(base().inputs,(obj&&obj.inputs)||{});st.blocks=Object.assign(base().blocks,(obj&&obj.blocks)||{});if(obj&&obj.inputs){if(obj.inputs.useStopLoss===undefined)st.inputs.useStopLoss=Number(st.inputs.stopLoss)>0;if(obj.inputs.useTakeProfit===undefined)st.inputs.useTakeProfit=Number(st.inputs.takeProfit)>0;const oi=obj.inputs,n=k=>Number(st.inputs[k])>0;if(oi.maxTrades_on===undefined)st.inputs.maxTrades_on=n('maxTrades');if(oi.maxSpread_on===undefined)st.inputs.maxSpread_on=n('maxSpread');if(oi.longTrail_on===undefined&&n('trailingStop')){st.inputs.longTrail_on=st.inputs.shortTrail_on=true;st.inputs.longTrail=st.inputs.shortTrail=st.inputs.trailingStop}if(oi.be_on===undefined)st.inputs.be_on=n('breakEvenTrigger')}for(const k of ['buy','sell','closeBuy','closeSell'])st.blocks[k]=(st.blocks[k]||[]).map(migrateGroup);st.platform=st.platform||'MetaTrader 5';st.kind=st.kind||'Strategy';strategy=st;refreshBrand();showTab('Open Trade');render()}
+function libRead(){try{const o=JSON.parse(localStorage.getItem(LIB_KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return null}}
+function libWrite(o){try{localStorage.setItem(LIB_KEY,JSON.stringify(o));return true}catch(e){return false}}
+function closeLib(){const m=document.getElementById('libModal');if(m)m.remove()}
+function mk(tag,text,css,fn){const e=document.createElement(tag);if(text)e.textContent=text;if(css)e.style.cssText=css;if(fn)e.onclick=fn;return e}
+const BTN='padding:9px 12px;border:1px solid #1f3b63;background:#1f3b63;color:#fff;border-radius:5px;font-size:13px;margin:3px 4px 3px 0';
+const BTN2='padding:9px 12px;border:1px solid #888;background:#eee;color:#111;border-radius:5px;font-size:13px;margin:3px 4px 3px 0';
+function overlay(){closeLib();const m=mk('div','','position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;overflow:auto;padding:12px');m.id='libModal';const box=mk('div','','background:#fff;color:#111;border-radius:8px;padding:14px;max-width:460px;margin:20px auto;font-size:14px');m.appendChild(box);document.body.appendChild(m);return box}
+function downloadStrategyOld(n){try{const blob=new Blob([JSON.stringify(strategy,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(n||'strategy').replace(/[^\w\- ]+/g,'_')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('File downloaded.')}catch(e){toast('Download is blocked here. Use Copy instead.')}}
+function storeStrategy(n){const all=libRead();if(all===null)return false;strategy.name=n;document.getElementById('strategyName').textContent=n;all[n]={saved:Date.now(),strategy:JSON.parse(JSON.stringify(strategy))};return libWrite(all)}
+function quickSave(){const n=strategy.name;if(n&&n!=='My MT5 Strategy'&&n!=='New Strategy'&&libRead()!==null){if(storeStrategy(n)){toast('Saved "'+n+'".');return}}openLibrary()}
+function openLibrary(){
+ const box=overlay();const head=mk('div','','display:flex;justify-content:space-between;align-items:center;margin-bottom:8px');
+ head.appendChild(mk('b','Strategies','font-size:16px'));head.appendChild(mk('button','✕','border:0;background:none;font-size:20px',closeLib));box.appendChild(head);
+ box.appendChild(mk('div','Strategy name','font-size:12px;color:#555'));
+ const inp=document.createElement('input');inp.value=strategy.name||'';inp.style.cssText='width:100%;box-sizing:border-box;padding:9px;font-size:14px;border:1px solid #999;border-radius:4px;margin-bottom:6px';box.appendChild(inp);
+ const lib=libRead();const row=mk('div','');box.appendChild(row);
+ const saveBtn=mk('button',(lib&&lib[inp.value.trim()])?'Update saved':'Save',BTN,()=>{const n=inp.value.trim();if(!n){toast('Type a name first.');return}const was=libRead();const had=was&&was[n];if(storeStrategy(n)){toast((had?'Updated "':'Saved "')+n+'".');openLibrary()}else toast('Browser storage is blocked here. Use Download file.')});
+ inp.oninput=()=>{const l=libRead();saveBtn.textContent=(l&&l[inp.value.trim()])?'Update saved':'Save'};
+ row.appendChild(saveBtn);
+ row.appendChild(mk('button','Save as new',BTN,()=>{const was=libRead();if(was===null){toast('Browser storage is blocked here. Use Download file.');return}const base=inp.value.trim()||'Strategy';let n=base,k=2;while(was[n]){n=base+' ('+k+')';k++}if(storeStrategy(n)){toast('Saved as "'+n+'".');openLibrary()}else toast('Could not save. Use Download file.')}));
+ row.appendChild(mk('button','Download file',BTN2,()=>{const n=inp.value.trim()||strategy.name;strategy.name=n;document.getElementById('strategyName').textContent=n;downloadStrategy(n)}));
+ row.appendChild(mk('button','Copy',BTN2,()=>copyText(JSON.stringify(strategy),'Strategy copied.')));
+ row.appendChild(mk('button','Import file',BTN2,()=>document.getElementById('loadFile').click()));
+ row.appendChild(mk('button','New',BTN2,()=>{closeLib();newStrategy()}));
+ box.appendChild(mk('div','Saved on this device','font-weight:bold;margin:10px 0 4px'));
+ const names=lib?Object.keys(lib).sort((a,b)=>(lib[b].saved||0)-(lib[a].saved||0)):[];
+ if(lib===null)box.appendChild(mk('div','Browser storage is not available here, so use Download file and Import file.','color:#a00'));
+ else if(!names.length)box.appendChild(mk('div','Nothing saved yet.','color:#666'));
+ box.appendChild(mk('div','Tip: also use Download file now and then as a backup. Browser storage can be cleared.','font-size:11px;color:#666;margin-top:8px'));
+ names.forEach(n=>{const r=mk('div','','display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ddd;padding:6px 0');const t=mk('div','');t.appendChild(mk('div',n,'font-weight:bold'));t.appendChild(mk('div',new Date(lib[n].saved||0).toLocaleString(),'font-size:11px;color:#666'));r.appendChild(t);const b=mk('div','');
+  b.appendChild(mk('button','Open',BTN,()=>{applyStrategy(lib[n].strategy);closeLib();toast('Opened "'+n+'".')}));
+  b.appendChild(mk('button','Delete',BTN2,()=>{const all=libRead()||{};delete all[n];libWrite(all);openLibrary()}));r.appendChild(b);box.appendChild(r)});
+}
+function newStrategyOld(){
+ if(!JSON.stringify(strategy.blocks).includes('"condition"')){applyStrategy({name:'New Strategy'});return}
+ const box=overlay();box.appendChild(mk('div','Start a new strategy? Rules you have not saved will be cleared.','margin-bottom:10px'));
+ box.appendChild(mk('button','Save first',BTN,()=>{closeLib();openLibrary()}));
+ box.appendChild(mk('button','Start new',BTN2,()=>{closeLib();applyStrategy({name:'New Strategy'});toast('New strategy started.')}));
+ box.appendChild(mk('button','Cancel',BTN2,closeLib));
+}
+function importFile(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!o.blocks)throw new Error('bad');applyStrategy(o);closeLib();toast('Opened "'+strategy.name+'".')}catch(err){toast('That file is not a valid strategy.')}};r.readAsText(file);e.target.value=''}
+let lastCode='';
+function downloadStrategy(n){downloadText((n||'strategy').replace(/[^\w\- ]+/g,'_')+'.json',JSON.stringify(strategy,null,2))}
+function bindSourceButtons(){const dl=document.getElementById('downloadMq5');if(dl){dl.disabled=!lastCode;dl.onclick=()=>{const pi=platInfo();downloadText((strategy.name||'EA').replace(/[^a-z0-9_-]/gi,'_')+pi.suffix+'.'+pi.ext,lastCode)}}}
+function restoreSource(){const c=document.getElementById('codeOut');if(lastCode&&c){c.textContent=lastCode;document.getElementById('generatorStatus').innerHTML='Showing the last generated code. Tap Generate code again after you change the strategy.'}bindSourceButtons()}
+function copyText(t,okMsg){const fallback=()=>{try{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand('copy');ta.remove();if(ok){toast(okMsg||'Copied.');return}}catch(e){}viewCode(t)};try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast(okMsg||'Copied.'),fallback)}else fallback()}catch(e){fallback()}}
+async function downloadText(name,text){
+ try{const d=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null;
+  if(d){const fn=/\.(txt|json|md|csv|html)$/i.test(name)?name:name+'.txt';
+   try{await d.save({filename:fn,data:text});toast(fn!==name?('Saved as '+fn+'. Rename it to '+name+', or open it in MetaEditor.'):('Saved '+fn));return}
+   catch(e){if(e&&e.code==='declined')return;if(e&&e.code==='host_unavailable'){toast('This app cannot save files. Use Copy code or View code.');return}}}
+ }catch(e){}
+ downloadTextLegacy(name,text)}
+function downloadTextLegacy(name,text){try{const blob=new Blob([text],{type:'application/octet-stream'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},4000);toast('Download started. If no file appears, tap View code and copy it.')}catch(e){viewCode(text)}}
+function viewCode(t){if(!t){toast('Tap Generate code first.');return}const box=overlay();const head=mk('div','','display:flex;justify-content:space-between;align-items:center;margin-bottom:8px');head.appendChild(mk('b','Generated code','font-size:16px'));head.appendChild(mk('button','\u2715','border:0;background:none;font-size:20px',closeLib));box.appendChild(head);box.appendChild(mk('div','If Copy or Download is blocked here: tap Select all, then use your phone\u2019s Copy.','font-size:12px;color:#555;margin-bottom:6px'));const ta=document.createElement('textarea');ta.value=t;ta.readOnly=true;ta.style.cssText='width:100%;box-sizing:border-box;height:280px;font-family:monospace;font-size:11px';box.appendChild(ta);const row=mk('div','');row.appendChild(mk('button','Select all',BTN,()=>{ta.focus();ta.select();ta.setSelectionRange(0,t.length)}));if(navigator.share)row.appendChild(mk('button','Share',BTN2,()=>{const nm=(strategy.name||'MT5_EA').replace(/[^a-z0-9_-]/gi,'_')+'.mq5';try{const file=new File([t],nm,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:nm}).catch(()=>{});else navigator.share({title:nm,text:t}).catch(()=>{})}catch(e){toast('Share is not available.')}}));row.appendChild(mk('button','Close',BTN2,closeLib));box.appendChild(row)}
+const P_TFN={'Current':0,'1 Minute':1,'2 Minutes':2,'3 Minutes':3,'4 Minutes':4,'5 Minutes':5,'6 Minutes':6,'10 Minutes':10,'12 Minutes':12,'15 Minutes':15,'20 Minutes':20,'30 Minutes':30,'1 Hour':60,'2 Hours':120,'3 Hours':180,'4 Hours':240,'6 Hours':360,'8 Hours':480,'12 Hours':720,'Daily':1440,'Weekly':10080,'Monthly':43200};
+const P_TF5={0:'PERIOD_CURRENT',1:'PERIOD_M1',2:'PERIOD_M2',3:'PERIOD_M3',4:'PERIOD_M4',5:'PERIOD_M5',6:'PERIOD_M6',10:'PERIOD_M10',12:'PERIOD_M12',15:'PERIOD_M15',20:'PERIOD_M20',30:'PERIOD_M30',60:'PERIOD_H1',120:'PERIOD_H2',180:'PERIOD_H3',240:'PERIOD_H4',360:'PERIOD_H6',480:'PERIOD_H8',720:'PERIOD_H12',1440:'PERIOD_D1',10080:'PERIOD_W1',43200:'PERIOD_MN1'};
+const P_PR={Close:'PRICE_CLOSE',Open:'PRICE_OPEN',High:'PRICE_HIGH',Low:'PRICE_LOW',Median:'PRICE_MEDIAN',Typical:'PRICE_TYPICAL','Weighted Close':'PRICE_WEIGHTED'};
+const P_ME={SMA:'MODE_SMA',EMA:'MODE_EMA',SMMA:'MODE_SMMA',LWMA:'MODE_LWMA'};
+const pn=(v,d)=>(v!==undefined&&v!==null&&String(v).trim()!==''&&Number.isFinite(Number(v)))?String(Number(v)):String(d);
+const pe=x=>String(x??'').replace(/\\/g,'\\\\').replace(/"/g,'\\"');
+const tsPx=v=>({Close:'Close',Open:'Open',High:'High',Low:'Low'})[v]||'Close';
+function custArgs(p){const out=[];for(let i=1;i<=8;i++){const v=p['arg'+i],t=p['arg'+i+'Type']||'number';if(v===undefined||v===null||String(v).trim()==='')break;out.push(t==='bool'?(String(v)==='true'?'true':'false'):t==='string'?'"'+pe(v)+'"':pn(v,0))}return out}
+const IND={
+'Moving Average':{m4:(p,t,b)=>`iMA(NULL,${t},${pn(p.period,20)},${pn(p.shift,0)},${P_ME[p.method]||'MODE_SMA'},${P_PR[p.price]||'PRICE_CLOSE'},${b})`,m5:(p,t)=>`iMA(_Symbol,${t},${pn(p.period,20)},${pn(p.shift,0)},${P_ME[p.method]||'MODE_SMA'},${P_PR[p.price]||'PRICE_CLOSE'})`,ts:(p,n)=>`${p.method==='EMA'?'XAverage':'Average'}(${tsPx(p.price)},${pn(p.period,20)})[${n}]`},
+'Relative Strength Index':{m4:(p,t,b)=>`iRSI(NULL,${t},${pn(p.period,14)},${P_PR[p.price]||'PRICE_CLOSE'},${b})`,m5:(p,t)=>`iRSI(_Symbol,${t},${pn(p.period,14)},${P_PR[p.price]||'PRICE_CLOSE'})`,ts:(p,n)=>`RSI(${tsPx(p.price)},${pn(p.period,14)})[${n}]`},
+'MACD':{m4:(p,t,b,u)=>`iMACD(NULL,${t},${pn(p.fast,12)},${pn(p.slow,26)},${pn(p.signal,9)},${P_PR[p.price]||'PRICE_CLOSE'},${u},${b})`,m5:(p,t)=>`iMACD(_Symbol,${t},${pn(p.fast,12)},${pn(p.slow,26)},${pn(p.signal,9)},${P_PR[p.price]||'PRICE_CLOSE'})`,ts:(p,n,u)=>u===1?`XAverage(MACD(${tsPx(p.price)},${pn(p.fast,12)},${pn(p.slow,26)}),${pn(p.signal,9)})[${n}]`:`MACD(${tsPx(p.price)},${pn(p.fast,12)},${pn(p.slow,26)})[${n}]`},
+'Bollinger Bands':{m4:(p,t,b,u)=>`iBands(NULL,${t},${pn(p.period,20)},${pn(p.deviation,2)},${pn(p.shift,0)},${P_PR[p.price]||'PRICE_CLOSE'},${u},${b})`,m5:(p,t)=>`iBands(_Symbol,${t},${pn(p.period,20)},${pn(p.shift,0)},${pn(p.deviation,2)},${P_PR[p.price]||'PRICE_CLOSE'})`,ts:(p,n,u)=>u===0?`Average(${tsPx(p.price)},${pn(p.period,20)})[${n}]`:`BollingerBand(${tsPx(p.price)},${pn(p.period,20)},${u===2?'-':''}${pn(p.deviation,2)})[${n}]`},
+'Average True Range':{m4:(p,t,b)=>`iATR(NULL,${t},${pn(p.period,14)},${b})`,m5:(p,t)=>`iATR(_Symbol,${t},${pn(p.period,14)})`,ts:(p,n)=>`AvgTrueRange(${pn(p.period,14)})[${n}]`},
+'Average Directional Movement Index':{m4:(p,t,b,u)=>`iADX(NULL,${t},${pn(p.period,14)},PRICE_CLOSE,${u},${b})`,m5:(p,t)=>`iADX(_Symbol,${t},${pn(p.period,14)})`,ts:(p,n)=>`ADX(${pn(p.period,14)})[${n}]`},
+'Commodity Channel Index':{m4:(p,t,b)=>`iCCI(NULL,${t},${pn(p.period,14)},${P_PR[p.price]||'PRICE_TYPICAL'},${b})`,m5:(p,t)=>`iCCI(_Symbol,${t},${pn(p.period,14)},${P_PR[p.price]||'PRICE_TYPICAL'})`,ts:(p,n)=>`CCI(${pn(p.period,14)})[${n}]`},
+'Stochastic Oscillator':{m4:(p,t,b,u)=>`iStochastic(NULL,${t},${pn(p.kperiod,5)},${pn(p.dperiod,3)},${pn(p.slowing,3)},MODE_SMA,0,${u},${b})`,m5:(p,t)=>`iStochastic(_Symbol,${t},${pn(p.kperiod,5)},${pn(p.dperiod,3)},${pn(p.slowing,3)},MODE_SMA,STO_LOWHIGH)`,ts:(p,n,u)=>`${u===1?'SlowD':'SlowK'}(${pn(p.kperiod,5)})[${n}]`},
+'Momentum':{m4:(p,t,b)=>`iMomentum(NULL,${t},${pn(p.period,14)},${P_PR[p.price]||'PRICE_CLOSE'},${b})`,m5:(p,t)=>`iMomentum(_Symbol,${t},${pn(p.period,14)},${P_PR[p.price]||'PRICE_CLOSE'})`,ts:(p,n)=>`Momentum(${tsPx(p.price)},${pn(p.period,14)})[${n}]`},
+'Williams Percent Range':{m4:(p,t,b)=>`iWPR(NULL,${t},${pn(p.period,14)},${b})`,m5:(p,t)=>`iWPR(_Symbol,${t},${pn(p.period,14)})`,ts:(p,n)=>`PercentR(${pn(p.period,14)})[${n}]`},
+'Parabolic SAR':{m4:(p,t,b)=>`iSAR(NULL,${t},${pn(p.step,0.02)},${pn(p.max,0.2)},${b})`,m5:(p,t)=>`iSAR(_Symbol,${t},${pn(p.step,0.02)},${pn(p.max,0.2)})`,ts:(p,n)=>`ParabolicSAR(${pn(p.step,0.02)},${pn(p.max,0.2)})[${n}]`},
+'Standard Deviation':{m4:(p,t,b)=>`iStdDev(NULL,${t},${pn(p.period,20)},${pn(p.shift,0)},${P_ME[p.method]||'MODE_SMA'},${P_PR[p.price]||'PRICE_CLOSE'},${b})`,m5:(p,t)=>`iStdDev(_Symbol,${t},${pn(p.period,20)},${pn(p.shift,0)},${P_ME[p.method]||'MODE_SMA'},${P_PR[p.price]||'PRICE_CLOSE'})`,ts:(p,n)=>`StdDev(${tsPx(p.price)},${pn(p.period,20)})[${n}]`},
+'DeMarker':{m4:(p,t,b)=>`iDeMarker(NULL,${t},${pn(p.period,14)},${b})`,m5:(p,t)=>`iDeMarker(_Symbol,${t},${pn(p.period,14)})`},
+'Bears Power':{m4:(p,t,b)=>`iBearsPower(NULL,${t},${pn(p.period,13)},${P_PR[p.price]||'PRICE_CLOSE'},${b})`,m5:(p,t)=>`iBearsPower(_Symbol,${t},${pn(p.period,13)})`},
+'Bulls Power':{m4:(p,t,b)=>`iBullsPower(NULL,${t},${pn(p.period,13)},${P_PR[p.price]||'PRICE_CLOSE'},${b})`,m5:(p,t)=>`iBullsPower(_Symbol,${t},${pn(p.period,13)})`},
+'On Balance Volume':{m4:(p,t,b)=>`iOBV(NULL,${t},PRICE_CLOSE,${b})`,m5:(p,t)=>`iOBV(_Symbol,${t},VOLUME_TICK)`},
+'Money Flow Index':{m4:(p,t,b)=>`iMFI(NULL,${t},${pn(p.period,14)},${b})`,m5:(p,t)=>`iMFI(_Symbol,${t},${pn(p.period,14)},VOLUME_TICK)`},
+'Force Index':{m4:(p,t,b)=>`iForce(NULL,${t},${pn(p.period,13)},${P_ME[p.method]||'MODE_SMA'},PRICE_CLOSE,${b})`,m5:(p,t)=>`iForce(_Symbol,${t},${pn(p.period,13)},${P_ME[p.method]||'MODE_SMA'},VOLUME_TICK)`},
+'Accelerator Oscillator':{m4:(p,t,b)=>`iAC(NULL,${t},${b})`,m5:(p,t)=>`iAC(_Symbol,${t})`},
+'Custom Indicator':{m4:(p,t,b,u)=>{const a=custArgs(p);return `iCustom(NULL,${t},"${pe(p.file)}"${a.length?','+a.join(','):''},${u},${b})`},m5:(p,t)=>{const a=custArgs(p);return `iCustom(_Symbol,${t},"${pe(p.file)}"${a.length?','+a.join(','):''})`}}
+};
+IND['Average Directional Movement']=IND['Average Directional Movement Index'];
+const HELP4={
+trend:`double TrendlineValue(bool upper,int bar)
+{
+  double best=upper?-1.0e100:1.0e100; bool found=false;
+  for(int k=ObjectsTotal()-1;k>=0;k--)
+  {
+    string n=ObjectName(k); int t=ObjectType(n); double v=0.0;
+    if(t==OBJ_HLINE) v=ObjectGet(n,OBJPROP_PRICE1);
+    else if(t==OBJ_TREND) v=ObjectGetValueByShift(n,bar);
+    else continue;
+    if(v<=0.0) continue;
+    if(!found || (upper?v>best:v<best)) { best=v; found=true; }
+  }
+  if(!found) { g_bad=true; return 0.0; }
+  return best;
+}`,
+sr:`double SRValue(string level,int bar,int interval,string unit)
+{
+  int count=interval; int ps=Period()*60;
+  if(unit=="Hours") count=(int)MathMax(1,MathCeil(interval*3600.0/ps)); else if(unit=="Days") count=(int)MathMax(1,MathCeil(interval*86400.0/ps));
+  int ix=(level=="Resistance")?iHighest(NULL,0,MODE_HIGH,count,bar+1):iLowest(NULL,0,MODE_LOW,count,bar+1);
+  if(ix<0) { g_bad=true; return 0.0; }
+  return (level=="Resistance")?High[ix]:Low[ix];
+}`,
+auto:`bool FindSwings(bool highs,int bar,int strength,int lookback,int &b1,int &b2)
+{
+  b1=-1; b2=-1; int maxBar=bar+lookback; if(maxBar+strength>=Bars) maxBar=Bars-strength-1;
+  for(int i=bar+strength;i<=maxBar;i++)
+  {
+    double p=highs?High[i]:Low[i]; bool ok=true;
+    for(int k=1;k<=strength && ok;k++)
+    {
+      double a=highs?High[i-k]:Low[i-k]; double b=highs?High[i+k]:Low[i+k];
+      if(highs) { if(a>p || b>p) ok=false; } else { if(a<p || b<p) ok=false; }
+    }
+    if(ok) { if(b1<0) b1=i; else { b2=i; return true; } }
+  }
+  return false;
+}
+double AutoTrendValue(bool upper,int bar,int strength,int lookback,int slopeMode)
+{
+  int b1,b2; if(!FindSwings(upper,bar,strength,lookback,b1,b2)) { g_bad=true; return 0.0; }
+  double p1=upper?High[b1]:Low[b1]; double p2=upper?High[b2]:Low[b2];
+  datetime t1=Time[b1], t2=Time[b2], tn=Time[bar]; if(t1==t2) { g_bad=true; return 0.0; }
+  double slope=(p1-p2)/(double)(t1-t2);
+  if(slopeMode==1 && slope>=0.0) { g_bad=true; return 0.0; }
+  if(slopeMode==2 && slope<=0.0) { g_bad=true; return 0.0; }
+  return p1+slope*(double)(tn-t1);
+}`};
+const HELP5={
+trend:`double TrendlineValue(bool upper,int bar)
+{
+  datetime tm=iTime(_Symbol,_Period,bar); double best=upper?-1.0e100:1.0e100; bool found=false;
+  int total=ObjectsTotal(0,-1,-1);
+  for(int i=0;i<total;i++)
+  {
+    string n=ObjectName(0,i,-1,-1); ENUM_OBJECT t=(ENUM_OBJECT)ObjectGetInteger(0,n,OBJPROP_TYPE); double v=0.0;
+    if(t==OBJ_HLINE) v=ObjectGetDouble(0,n,OBJPROP_PRICE);
+    else if(t==OBJ_TREND || t==OBJ_TRENDBYANGLE) { ResetLastError(); v=ObjectGetValueByTime(0,n,tm,0); if(GetLastError()!=0) continue; }
+    else continue;
+    if(v<=0.0 || !MathIsValidNumber(v)) continue;
+    if(!found || (upper?v>best:v<best)) { best=v; found=true; }
+  }
+  if(!found) { g_bad=true; return 0.0; }
+  return best;
+}`,
+sr:`double SRValue(string level,int bar,int interval,string unit)
+{
+  int count=interval; int ps=PeriodSeconds(_Period);
+  if(unit=="Hours") count=(int)MathMax(1,MathCeil(interval*3600.0/ps)); else if(unit=="Days") count=(int)MathMax(1,MathCeil(interval*86400.0/ps));
+  int ix=(level=="Resistance")?iHighest(_Symbol,_Period,MODE_HIGH,count,bar+1):iLowest(_Symbol,_Period,MODE_LOW,count,bar+1);
+  if(ix<0) { g_bad=true; return 0.0; }
+  return (level=="Resistance")?iHigh(_Symbol,_Period,ix):iLow(_Symbol,_Period,ix);
+}`,
+auto:`bool FindSwings(bool highs,int bar,int strength,int lookback,int &b1,int &b2)
+{
+  b1=-1; b2=-1; int maxBar=bar+lookback; int bars=Bars(_Symbol,_Period); if(maxBar+strength>=bars) maxBar=bars-strength-1;
+  for(int i=bar+strength;i<=maxBar;i++)
+  {
+    double p=highs?iHigh(_Symbol,_Period,i):iLow(_Symbol,_Period,i); bool ok=true;
+    for(int k=1;k<=strength && ok;k++)
+    {
+      double a=highs?iHigh(_Symbol,_Period,i-k):iLow(_Symbol,_Period,i-k); double b=highs?iHigh(_Symbol,_Period,i+k):iLow(_Symbol,_Period,i+k);
+      if(highs) { if(a>p || b>p) ok=false; } else { if(a<p || b<p) ok=false; }
+    }
+    if(ok) { if(b1<0) b1=i; else { b2=i; return true; } }
+  }
+  return false;
+}
+double AutoTrendValue(bool upper,int bar,int strength,int lookback,int slopeMode)
+{
+  int b1,b2; if(!FindSwings(upper,bar,strength,lookback,b1,b2)) { g_bad=true; return 0.0; }
+  double p1=upper?iHigh(_Symbol,_Period,b1):iLow(_Symbol,_Period,b1); double p2=upper?iHigh(_Symbol,_Period,b2):iLow(_Symbol,_Period,b2);
+  datetime t1=iTime(_Symbol,_Period,b1), t2=iTime(_Symbol,_Period,b2), tn=iTime(_Symbol,_Period,bar); if(t1==t2) { g_bad=true; return 0.0; }
+  double slope=(p1-p2)/(double)(t1-t2);
+  if(slopeMode==1 && slope>=0.0) { g_bad=true; return 0.0; }
+  if(slopeMode==2 && slope<=0.0) { g_bad=true; return 0.0; }
+  return p1+slope*(double)(tn-t1);
+}`};
+function mkCx(P,barOf){const cx={P,barOf,live:false,issues:[],notes:[],need:new Set(),handles:[],hmap:new Map(),issue(m){if(!cx.issues.includes(m))cx.issues.push(m)},note(m){if(!cx.notes.includes(m))cx.notes.push(m)},handle(c){if(!cx.hmap.has(c)){cx.hmap.set(c,cx.handles.length);cx.handles.push(c)}return cx.hmap.get(c)}};return cx}
+function sideX(o,s,P,cx){
+ const cat=o.category,nm=o.name||'',p=o.params||{};const bar=cx.barOf(s);const sym=P==='m4'?'NULL':'_Symbol';
+ const tfn=P_TFN[p.tf||'Current']??0;const tfa=P==='m4'?String(tfn):P_TF5[tfn];
+ const bf=b=>(tfn===0||P==='ts')?b:(P==='m4'?`iBarShift(NULL,${tfn},Time[${b}])`:`iBarShift(_Symbol,${tfa},iTime(_Symbol,_Period,${b}))`);
+ if(P==='ts'&&tfn!==0)cx.note(`${nm||cat}: TradeStation uses the chart's own timeframe here. Add the other timeframe as Data2 if you need it.`);
+ if(cat==='Value')return pn(o.value,0);
+ const px=(f,b)=>P==='ts'?`${f.slice(1)}[${b}]`:`${f}(${sym},${tfa},${bf(b)})`;
+ if(cat==='Price'){
+  if(nm==='Median Price')return `((${px('iHigh',bar)}+${px('iLow',bar)})/2.0)`;
+  if(nm==='Typical Price')return `((${px('iHigh',bar)}+${px('iLow',bar)}+${px('iClose',bar)})/3.0)`;
+  if(nm==='Weighted Close')return `((${px('iHigh',bar)}+${px('iLow',bar)}+2.0*${px('iClose',bar)})/4.0)`;
+  if((nm==='Bid'||nm==='Ask')&&P!=='ts'&&bar==='0')return P==='m4'?nm:`SymbolInfoDouble(_Symbol,SYMBOL_${nm.toUpperCase()})`;
+  const f=({Open:'iOpen',High:'iHigh',Low:'iLow',Close:'iClose',Bid:'iClose',Ask:'iClose'})[nm];
+  if(!f){cx.issue(`Price field ${nm} is not supported here.`);return '0';}
+  return px(f,bar);
+ }
+ if(cat==='Candlestick'&&/^Candle (Open|High|Low|Close)$/.test(nm)){const f={Open:'iOpen',High:'iHigh',Low:'iLow',Close:'iClose'}[nm.slice(7)];const ix=Math.max(1,Math.floor(Number(p.candle)||1));return px(f,ix>1?`${bar}+${ix-1}`:bar)}
+ if(cat==='Candlestick'){cx.issue(`Candlestick pattern "${nm}" is not available on this platform. Candle Open/High/Low/Close are.`);return '0';}
+ if(cat==='Indicator'||cat==='Custom Indicator'){
+  const d=IND[cat==='Custom Indicator'?'Custom Indicator':nm];
+  if(!d||(P==='ts'&&!d.ts)||(P!=='ts'&&!d['m'+P.slice(1)])){cx.issue(`${nm||cat} is not available for this platform yet.`);return '0';}
+  if(cat==='Custom Indicator'&&P==='ts'){cx.issue('Custom indicators are not available in TradeStation output.');return '0';}
+  const u=Math.max(0,Math.min(4,Math.floor(Number(p.buffer)||0)));
+  if(P==='m4')return d.m4(p,tfn,bf(bar),u);
+  if(P==='ts')return d.ts(p,bar,u);
+  return `IV(${cx.handle(d.m5(p,tfa))},${u},${bf(bar)})`;
+ }
+ if(cat==='Trendline'){
+  if(P==='ts'){cx.issue('Trendlines drawn on the chart cannot be read by TradeStation strategies.');return '0';}
+  const up=nm==='Upper Trendline'?'true':'false';
+  if(p.source==='Auto-detect'){cx.need.add('auto');return `AutoTrendValue(${up},${bar},${Math.max(1,Math.floor(Number(p.strength)||3))},${Math.max(10,Math.floor(Number(p.lookback)||100))},${p.slope==='Falling only'?1:p.slope==='Rising only'?2:0})`}
+  cx.need.add('trend');return `TrendlineValue(${up},${bar})`;
+ }
+ if(cat==='S / R'){
+  const iv=Math.max(1,Math.floor(Number(p.interval)||20));
+  if(P==='ts'){if(p.unit&&p.unit!=='Bars')cx.note('Support/Resistance uses bars in TradeStation output.');return `${nm==='Resistance'?'Highest(High':'Lowest(Low'},${iv})[${bar}+1]`}
+  cx.need.add('sr');return `SRValue("${nm==='Resistance'?'Resistance':'Support'}",${bar},${iv},"${pe(p.unit||'Bars')}")`;
+ }
+ cx.issue(`${cat}${nm?' ('+nm+')':''} is not available on this platform.`);return '0';
+}
+const P_LEG={'closes above':'is above','closes below':'is below','close over':'crosses above','close under':'crosses below','is greater than':'is above','is less than':'is below','is greater than or equal':'>=','is less than or equal':'<='};
+function condX(c,P,cx){
+ const op=P_LEG[c.operator]||c.operator;const AND=P==='ts'?' and ':' && ';
+ const L=s=>sideX(c.left,s,P,cx),R=s=>sideX(c.right,s,P,cx);
+ const live=/ live$|^breaks/.test(op);cx.live=live;
+ const eps=P==='ts'?'0.00001':(P==='m4'?'Point*0.1':'_Point*0.1'),abs=P==='ts'?'AbsValue':'MathAbs';
+ switch(op){
+  case 'is above':return `${L(1)} > ${R(1)}`;
+  case 'is below':return `${L(1)} < ${R(1)}`;
+  case '>=':return `${L(1)} >= ${R(1)}`;
+  case '<=':return `${L(1)} <= ${R(1)}`;
+  case 'is equal to':return `${abs}(${L(1)}-${R(1)}) < ${eps}`;
+  case 'is not equal to':return `${abs}(${L(1)}-${R(1)}) >= ${eps}`;
+  case 'crosses above':return `(${L(2)} <= ${R(2)}${AND}${L(1)} > ${R(1)})`;
+  case 'crosses below':return `(${L(2)} >= ${R(2)}${AND}${L(1)} < ${R(1)})`;
+  case 'pointing up':return `${L(1)} > ${L(2)}`;
+  case 'pointing down':return `${L(1)} < ${L(2)}`;
+  case 'pointing up live':return `${L(0)} > ${L(1)}`;
+  case 'pointing down live':return `${L(0)} < ${L(1)}`;
+  case 'crosses above live':case 'breaks above':return `(${L(1)} <= ${R(1)}${AND}${L(0)} > ${R(0)})`;
+  case 'crosses below live':case 'breaks below':return `(${L(1)} >= ${R(1)}${AND}${L(0)} < ${R(0)})`;
+ }
+ cx.issue(`Comparison "${op}" is not supported.`);return 'false';
+}
+function treeX(key,cf,P){
+ const gs=strategy.blocks[key]||[];const AND=P==='ts'?' and ':' && ',OR=P==='ts'?' or ':' || ';
+ const node=n=>{const parts=(n.items||[]).map(it=>it.type==='group'?node(it):'('+cf(it.condition||it)+')').filter(x=>x!=='(false)'&&x!=='false');return parts.length?'('+parts.join((n.join||'AND')==='AND'?AND:OR)+')':'false'};
+ if(!gs.length)return 'false';let e=node(gs[0]);for(let i=1;i<gs.length;i++)e='('+e+((gs[i-1].joinToNext||'OR')==='AND'?AND:OR)+node(gs[i])+')';return e;
+}
+function helperBlock(P,cx){const H=P==='m4'?HELP4:HELP5;return ['trend','sr','auto'].filter(k=>cx.need.has(k)).map(k=>H[k]).join('\n')}
+function hasLiveOps(){return /"(breaks |pointing (up|down) live|crosses (above|below) live)/.test(JSON.stringify(strategy.blocks))}
+function barOfInd(s){return s===1?'i':(s>1?`i+${s-1}`:`i-${1-s}`)}
+function pipsOnlyOf(k){const g=(strategy.blocks[k]||[]).find(x=>Number(x.pips)>0&&!JSON.stringify(x.items||[]).includes('"condition"'));return g?{v:Number(g.pips),pts:g.pipUnit==='points'}:null}
+function genMQL4EA(){
+ const I=strategy.inputs,cx=mkCx('m4',s=>String(s));const cf=c=>condX(c,'m4',cx);
+ const buy=treeX('buy',cf,'m4'),sell=treeX('sell',cf,'m4'),cb=treeX('closeBuy',cf,'m4'),cs=treeX('closeSell',cf,'m4');
+ const B=v=>v?'true':'false',N=(k,d)=>pn(I[k],d),F=(f,k)=>I[f]?N(k,0):'0',live=hasLiveOps();
+ if(I.lotMode==='martingale'||I.lotMode==='custom')cx.issue('Martingale and custom money management are not exported to MetaTrader 4. Fixed lots are used.');
+ const lm=I.lotMode==='proportional'?1:I.lotMode==='risk'?2:0;
+ const pb=pipsOnlyOf('closeBuy'),ps=pipsOnlyOf('closeSell');
+ const pp=p=>p?(p.pts?String(p.v):`${p.v}*PipPts()`):'-1';
+ if(live)cx.note('Live comparisons are in use, so the EA checks every tick.');
+ cx.note('Not exported to MetaTrader 4: partial close percentages, signal strength filter, custom functions, hedging/next-trade/duration filters and the other advanced Common options.');
+ const out=`// Generated by AE Builder v1.2 - MetaTrader 4 Expert Advisor
+// Compile in MetaEditor 4 (F7) and test in the Strategy Tester before any live use.
+#property copyright "Generated by AE Builder"
+#property strict
+
+extern int    MagicNumber=${N('magic',1750106)};
+extern int    LotMode=${lm};              // 0 fixed, 1 lots per account amount, 2 risk percent
+extern double Lots=${N('lots',0.1)};
+extern double AccountAmountPerLot=${N('accountAmount',200)};
+extern double RiskPercent=${N('riskPercent',1)};
+extern bool   UseEquity=${B(I.sizingBasis==='equity')};
+extern bool   InputInPips=${B(I.usePips)};
+extern double StopLoss=${I.useStopLoss?N('stopLoss',300):'0'};
+extern double TakeProfit=${I.useTakeProfit?N('takeProfit',600):'0'};
+extern double Slippage=${I.slippage_on?N('slippage',20):'20'};
+extern double MaxSpread=${F('maxSpread_on','maxSpread')};
+extern int    MaxOpenTrades=${F('maxTrades_on','maxTrades')};
+extern int    MaxLong=${F('maxLong_on','maxLong')};
+extern int    MaxShort=${F('maxShort_on','maxShort')};
+extern bool   AllowHedging=${B(I.allowHedging!==false)};
+extern bool   UseTradingHours=${B(I.useTradingHours)};
+extern int    StartHour=${N('startHour',0)};
+extern int    StartMinute=${N('startMin',0)};
+extern int    EndHour=${N('endHour',23)};
+extern int    EndMinute=${N('endMin',0)};
+extern bool   TradeMon=${B(I.tradeMonday!==false)};
+extern bool   TradeTue=${B(I.tradeTuesday!==false)};
+extern bool   TradeWed=${B(I.tradeWednesday!==false)};
+extern bool   TradeThu=${B(I.tradeThursday!==false)};
+extern bool   TradeFri=${B(I.tradeFriday!==false)};
+extern bool   TradeSat=${B(I.tradeSaturday!==false)};
+extern bool   TradeSun=${B(I.tradeSunday!==false)};
+extern bool   AllowBuy=${B(I.allowBuy!==false)};
+extern bool   AllowSell=${B(I.allowSell!==false)};
+extern bool   TradeOnNewBar=${B(I.tradeOnNewBar!==false&&!live)};
+extern bool   FreshSignalOnly=${B(I.freshOnly!==false)};
+extern double LongTrail=${F('longTrail_on','longTrail')};
+extern double LongTrailStep=${N('longTrailStep',0)};
+extern double ShortTrail=${F('shortTrail_on','shortTrail')};
+extern double ShortTrailStep=${N('shortTrailStep',0)};
+extern double BreakEvenTrigger=${F('be_on','breakEvenTrigger')};
+extern double BreakEvenOffset=${F('be_on','breakEvenOffset')};
+
+bool g_bad=false; datetime g_lastBar=0, g_lastBuyBar=0, g_lastSellBar=0; bool g_buyArmed=false, g_sellArmed=false;
+
+double PipPts() { return (Digits==3 || Digits==5)?10.0:1.0; }
+double U(double v) { return InputInPips ? v*PipPts() : v; }
+${helperBlock('m4',cx)}
+bool IsNewBar() { if(Time[0]!=g_lastBar) { g_lastBar=Time[0]; return true; } return false; }
+int CountType(int type)
+{
+  int c=0;
+  for(int i=OrdersTotal()-1;i>=0;i--)
+  {
+    if(!OrderSelect(i,SELECT_BY_POS,MODE_TRADES)) continue;
+    if(OrderSymbol()!=Symbol() || OrderMagicNumber()!=MagicNumber) continue;
+    if(OrderType()==type) c++;
+  }
+  return c;
+}
+bool TradeTimeOK()
+{
+  int d=DayOfWeek(); bool ok=true;
+  if(d==1 && !TradeMon) ok=false; if(d==2 && !TradeTue) ok=false; if(d==3 && !TradeWed) ok=false; if(d==4 && !TradeThu) ok=false;
+  if(d==5 && !TradeFri) ok=false; if(d==6 && !TradeSat) ok=false; if(d==0 && !TradeSun) ok=false;
+  if(!ok) return false;
+  if(UseTradingHours)
+  {
+    int now=Hour()*60+Minute(), st=StartHour*60+StartMinute, en=EndHour*60+EndMinute;
+    if(st<=en) { if(now<st || now>=en) return false; } else { if(now<st && now>=en) return false; }
+  }
+  return true;
+}
+double NormLots(double l)
+{
+  double step=MarketInfo(Symbol(),MODE_LOTSTEP), mn=MarketInfo(Symbol(),MODE_MINLOT), mx=MarketInfo(Symbol(),MODE_MAXLOT);
+  if(step<=0) step=0.01; l=MathFloor(l/step)*step; if(l<mn) l=mn; if(l>mx) l=mx;
+  return NormalizeDouble(l,2);
+}
+double LotSize(double slPoints)
+{
+  double basis=UseEquity?AccountEquity():AccountBalance();
+  if(LotMode==1 && AccountAmountPerLot>0) return NormLots(basis/AccountAmountPerLot);
+  if(LotMode==2 && slPoints>0)
+  {
+    double tv=MarketInfo(Symbol(),MODE_TICKVALUE), ts=MarketInfo(Symbol(),MODE_TICKSIZE);
+    if(tv>0 && ts>0) { double perLot=slPoints*Point/ts*tv; if(perLot>0) return NormLots(basis*RiskPercent/100.0/perLot); }
+  }
+  return NormLots(Lots);
+}
+void OpenTrade(int type)
+{
+  if(type==OP_BUY && !AllowBuy) return; if(type==OP_SELL && !AllowSell) return;
+  int opp=(type==OP_BUY)?OP_SELL:OP_BUY;
+  if(CountType(type)>0) return;
+  if(MaxOpenTrades>0 && CountType(OP_BUY)+CountType(OP_SELL)>=MaxOpenTrades) return;
+  if(!AllowHedging && CountType(opp)>0) return;
+  if(MaxSpread>0 && MarketInfo(Symbol(),MODE_SPREAD)>U(MaxSpread)) return;
+  datetime cur=Time[0];
+  if(type==OP_BUY) { if(g_lastBuyBar==cur) return; g_lastBuyBar=cur; } else { if(g_lastSellBar==cur) return; g_lastSellBar=cur; }
+  double slp=(StopLoss>0)?U(StopLoss):0.0, tpp=(TakeProfit>0)?U(TakeProfit):0.0;
+  double lots=LotSize(slp); if(lots<=0) return;
+  double price=(type==OP_BUY)?Ask:Bid, sl=0.0, tp=0.0, minStop=MarketInfo(Symbol(),MODE_STOPLEVEL)*Point;
+  if(slp>0) { double d=MathMax(slp*Point,minStop); sl=(type==OP_BUY)?price-d:price+d; }
+  if(tpp>0) { double d2=MathMax(tpp*Point,minStop); tp=(type==OP_BUY)?price+d2:price-d2; }
+  int t=OrderSend(Symbol(),type,lots,price,(int)U(Slippage),NormalizeDouble(sl,Digits),NormalizeDouble(tp,Digits),"EA Builder",MagicNumber,0,(type==OP_BUY)?clrBlue:clrRed);
+  if(t<0) Print("OrderSend failed, error ",GetLastError());
+}
+void ManageOrders()
+{
+  if(LongTrail<=0 && ShortTrail<=0 && BreakEvenTrigger<=0) return;
+  for(int i=OrdersTotal()-1;i>=0;i--)
+  {
+    if(!OrderSelect(i,SELECT_BY_POS,MODE_TRADES)) continue;
+    if(OrderSymbol()!=Symbol() || OrderMagicNumber()!=MagicNumber) continue;
+    int ty=OrderType(); if(ty>OP_SELL) continue;
+    double open=OrderOpenPrice(), sl=OrderStopLoss(), nsl=sl;
+    if(ty==OP_BUY)
+    {
+      double pts=(Bid-open)/Point;
+      if(BreakEvenTrigger>0 && pts>=U(BreakEvenTrigger)) { double be=NormalizeDouble(open+U(BreakEvenOffset)*Point,Digits); if(nsl==0.0 || be>nsl) nsl=be; }
+      if(LongTrail>0 && pts>U(LongTrail)) { double tr=NormalizeDouble(Bid-U(LongTrail)*Point,Digits); if(nsl==0.0 || tr>nsl+U(LongTrailStep)*Point) nsl=tr; }
+    }
+    else
+    {
+      double pts2=(open-Ask)/Point;
+      if(BreakEvenTrigger>0 && pts2>=U(BreakEvenTrigger)) { double be2=NormalizeDouble(open-U(BreakEvenOffset)*Point,Digits); if(nsl==0.0 || be2<nsl) nsl=be2; }
+      if(ShortTrail>0 && pts2>U(ShortTrail)) { double tr2=NormalizeDouble(Ask+U(ShortTrail)*Point,Digits); if(nsl==0.0 || tr2<nsl-U(ShortTrailStep)*Point) nsl=tr2; }
+    }
+    if(nsl!=sl && nsl>0.0) OrderModify(OrderTicket(),open,nsl,OrderTakeProfit(),0,clrYellow);
+  }
+}
+void CloseOrders(int type,double minProfitPoints)
+{
+  for(int i=OrdersTotal()-1;i>=0;i--)
+  {
+    if(!OrderSelect(i,SELECT_BY_POS,MODE_TRADES)) continue;
+    if(OrderSymbol()!=Symbol() || OrderMagicNumber()!=MagicNumber || OrderType()!=type) continue;
+    if(minProfitPoints>0)
+    {
+      double pts=(type==OP_BUY)?(Bid-OrderOpenPrice())/Point:(OrderOpenPrice()-Ask)/Point;
+      if(pts<minProfitPoints) continue;
+    }
+    double price=(type==OP_BUY)?Bid:Ask;
+    if(!OrderClose(OrderTicket(),OrderLots(),price,(int)U(Slippage),clrGray)) Print("OrderClose failed, error ",GetLastError());
+  }
+}
+bool SigBuy() { g_bad=false; bool r=(${buy}); return r && !g_bad; }
+bool SigSell() { g_bad=false; bool r=(${sell}); return r && !g_bad; }
+bool SigCloseBuy() { g_bad=false; bool r=(${cb}); return r && !g_bad; }
+bool SigCloseSell() { g_bad=false; bool r=(${cs}); return r && !g_bad; }
+
+int OnInit() { return(INIT_SUCCEEDED); }
+void OnTick()
+{
+  ManageOrders();${pb?`\n  CloseOrders(OP_BUY,${pp(pb)});`:''}${ps?`\n  CloseOrders(OP_SELL,${pp(ps)});`:''}
+  if(TradeOnNewBar && !IsNewBar()) return;
+  bool sb=SigBuy(), ss=SigSell(), xb=SigCloseBuy(), xs=SigCloseSell();
+  if(xb) CloseOrders(OP_BUY,0);
+  if(xs) CloseOrders(OP_SELL,0);
+  bool goB=sb && (!FreshSignalOnly || g_buyArmed); if(!sb) g_buyArmed=true; else if(FreshSignalOnly) g_buyArmed=false;
+  bool goS=ss && (!FreshSignalOnly || g_sellArmed); if(!ss) g_sellArmed=true; else if(FreshSignalOnly) g_sellArmed=false;
+  if(!TradeTimeOK()) return;
+  if(goB && !xb) OpenTrade(OP_BUY);
+  if(goS && !xs) OpenTrade(OP_SELL);
+}
+`;
+ return {code:out,issues:cx.issues,notes:cx.notes};
+}
+function indInputs(P){return ''}
+function genMQL4Ind(){
+ const cx=mkCx('m4',barOfInd),cf=c=>condX(c,'m4',cx);
+ const buy=treeX('buy',cf,'m4'),sell=treeX('sell',cf,'m4');
+ cx.note('The arrows mark candles whose Open Buy / Open Sell rules were true. Close rules are not used in indicators.');
+ const out=`// Generated by AE Builder v1.2 - MetaTrader 4 signal indicator (.mq4)
+#property copyright "Generated by AE Builder"
+#property strict
+#property indicator_chart_window
+#property indicator_buffers 2
+#property indicator_color1 clrLime
+#property indicator_color2 clrRed
+
+extern bool AlertOnSignal=true;
+extern int  ArrowOffsetPoints=50;
+double BuyBuf[], SellBuf[];
+bool g_bad=false; datetime g_lastAlert=0;
+double PipPts() { return (Digits==3 || Digits==5)?10.0:1.0; }
+${helperBlock('m4',cx)}
+int OnInit()
+{
+  SetIndexBuffer(0,BuyBuf);  SetIndexStyle(0,DRAW_ARROW); SetIndexArrow(0,233); SetIndexLabel(0,"Buy");  SetIndexEmptyValue(0,EMPTY_VALUE);
+  SetIndexBuffer(1,SellBuf); SetIndexStyle(1,DRAW_ARROW); SetIndexArrow(1,234); SetIndexLabel(1,"Sell"); SetIndexEmptyValue(1,EMPTY_VALUE);
+  return(INIT_SUCCEEDED);
+}
+int OnCalculate(const int rates_total,const int prev_calculated,const datetime &time[],const double &open[],const double &high[],const double &low[],const double &close[],const long &tick_volume[],const long &volume[],const int &spread[])
+{
+  int limit=rates_total-prev_calculated; if(prev_calculated>0) limit++;
+  if(limit>rates_total-60) limit=rates_total-60;
+  for(int i=limit;i>=1;i--)
+  {
+    BuyBuf[i]=EMPTY_VALUE; SellBuf[i]=EMPTY_VALUE;
+    g_bad=false; bool b=(${buy}); bool s=(${sell}); if(g_bad) continue;
+    if(b) BuyBuf[i]=Low[i]-ArrowOffsetPoints*Point;
+    if(s) SellBuf[i]=High[i]+ArrowOffsetPoints*Point;
+  }
+  if(AlertOnSignal && Time[1]!=g_lastAlert)
+  {
+    if(BuyBuf[1]!=EMPTY_VALUE) { Alert(Symbol()," BUY signal"); g_lastAlert=Time[1]; }
+    else if(SellBuf[1]!=EMPTY_VALUE) { Alert(Symbol()," SELL signal"); g_lastAlert=Time[1]; }
+  }
+  return(rates_total);
+}
+`;
+ return {code:out,issues:cx.issues,notes:cx.notes};
+}
+function genMQL5Ind(){
+ const cx=mkCx('m5',barOfInd),cf=c=>condX(c,'m5',cx);
+ const buy=treeX('buy',cf,'m5'),sell=treeX('sell',cf,'m5');
+ cx.note('The arrows mark candles whose Open Buy / Open Sell rules were true. Close rules are not used in indicators.');
+ const n=cx.handles.length;
+ const out=`// Generated by AE Builder v1.2 - MetaTrader 5 signal indicator (.mq5)
+#property copyright "Generated by AE Builder"
+#property indicator_chart_window
+#property indicator_buffers 2
+#property indicator_plots   2
+#property indicator_label1  "Buy"
+#property indicator_type1   DRAW_ARROW
+#property indicator_color1  clrLime
+#property indicator_label2  "Sell"
+#property indicator_type2   DRAW_ARROW
+#property indicator_color2  clrRed
+
+input bool AlertOnSignal=true;
+input int  ArrowOffsetPoints=50;
+double BuyBuf[], SellBuf[];
+int    g_h[${Math.max(1,n)}];
+bool   g_bad=false; datetime g_lastAlert=0;
+${helperBlock('m5',cx)}
+double IV(int idx,int buf,int bar)
+{
+  if(bar<0) { g_bad=true; return 0.0; }
+  double a[1];
+  if(g_h[idx]==INVALID_HANDLE || CopyBuffer(g_h[idx],buf,bar,1,a)<1) { g_bad=true; return 0.0; }
+  return a[0];
+}
+int OnInit()
+{
+  SetIndexBuffer(0,BuyBuf,INDICATOR_DATA); SetIndexBuffer(1,SellBuf,INDICATOR_DATA);
+  PlotIndexSetInteger(0,PLOT_ARROW,233); PlotIndexSetInteger(1,PLOT_ARROW,234);
+  PlotIndexSetDouble(0,PLOT_EMPTY_VALUE,EMPTY_VALUE); PlotIndexSetDouble(1,PLOT_EMPTY_VALUE,EMPTY_VALUE);
+  ArraySetAsSeries(BuyBuf,true); ArraySetAsSeries(SellBuf,true);
+  ArrayInitialize(g_h,INVALID_HANDLE);
+${cx.handles.map((h,i)=>`  g_h[${i}]=${h};`).join('\n')}
+  return(INIT_SUCCEEDED);
+}
+void OnDeinit(const int reason) { for(int i=0;i<ArraySize(g_h);i++) if(g_h[i]!=INVALID_HANDLE) IndicatorRelease(g_h[i]); }
+int OnCalculate(const int rates_total,const int prev_calculated,const datetime &time[],const double &open[],const double &high[],const double &low[],const double &close[],const long &tick_volume[],const long &volume[],const int &spread[])
+{
+  ArraySetAsSeries(time,true); ArraySetAsSeries(high,true); ArraySetAsSeries(low,true);
+  int limit=rates_total-prev_calculated; if(prev_calculated>0) limit++;
+  if(limit>rates_total-60) limit=rates_total-60;
+  for(int i=limit;i>=1;i--)
+  {
+    BuyBuf[i]=EMPTY_VALUE; SellBuf[i]=EMPTY_VALUE;
+    g_bad=false; bool b=(${buy}); bool s=(${sell}); if(g_bad) continue;
+    if(b) BuyBuf[i]=low[i]-ArrowOffsetPoints*_Point;
+    if(s) SellBuf[i]=high[i]+ArrowOffsetPoints*_Point;
+  }
+  if(AlertOnSignal && rates_total>1 && time[1]!=g_lastAlert)
+  {
+    if(BuyBuf[1]!=EMPTY_VALUE) { Alert(_Symbol," BUY signal"); g_lastAlert=time[1]; }
+    else if(SellBuf[1]!=EMPTY_VALUE) { Alert(_Symbol," SELL signal"); g_lastAlert=time[1]; }
+  }
+  return(rates_total);
+}
+`;
+ return {code:out,issues:cx.issues,notes:cx.notes};
+}
+function genTS(kind){
+ const I=strategy.inputs;const cx=mkCx('ts',function(s){return String(Math.max(0,cx.live?s:s-1))});const cf=c=>condX(c,'ts',cx);
+ const buy=treeX('buy',cf,'ts'),sell=treeX('sell',cf,'ts');
+ cx.note('TradeStation works bar by bar, so live comparisons are evaluated on the bar close.');
+ if(kind==='Indicator'){
+  const out=`{ Generated by AE Builder v1.2 - TradeStation EasyLanguage indicator }
+Inputs: ArrowOffset(0.5);
+Variables: BuyCond(false), SellCond(false);
+
+BuyCond = ${buy};
+SellCond = ${sell};
+
+if BuyCond then begin
+  Plot1(Low - ArrowOffset * AvgTrueRange(14), "Buy");
+  Alert("Buy signal");
+end;
+if SellCond then begin
+  Plot2(High + ArrowOffset * AvgTrueRange(14), "Sell");
+  Alert("Sell signal");
+end;
+`;
+  cx.note('Create the indicator in the TradeStation EasyLanguage Editor, then set Plot1 and Plot2 to Point style.');
+  return {code:out,issues:cx.issues,notes:cx.notes};
+ }
+ const cb=treeX('closeBuy',cf,'ts'),cs=treeX('closeSell',cf,'ts');
+ const days=[['tradeSunday',0],['tradeMonday',1],['tradeTuesday',2],['tradeWednesday',3],['tradeThursday',4],['tradeFriday',5],['tradeSaturday',6]].filter(([k])=>I[k]===false).map(([k,d])=>`DayOfWeek(Date) <> ${d}`);
+ const t4=(h,m)=>String(Number(h)||0).padStart(2,'0')+String(Number(m)||0).padStart(2,'0');
+ cx.note('Not exported to TradeStation: money management modes, trailing/break-even, partial closes, strength filter and the other advanced Common options. Stops use full price points (not pips).');
+ if(I.lotMode!=='fixed')cx.note('TradeStation output uses a fixed number of contracts.');
+ const out=`{ Generated by AE Builder v1.2 - TradeStation EasyLanguage strategy }
+Inputs: Contracts(1), StopLossPoints(${I.useStopLoss?pn(I.stopLoss,0):0}), TakeProfitPoints(${I.useTakeProfit?pn(I.takeProfit,0):0}),
+        UseTimeFilter(${I.useTradingHours?'true':'false'}), StartTime(${t4(I.startHour,I.startMin)}), EndTime(${t4(I.endHour,I.endMin)}),
+        AllowLong(${I.allowBuy!==false?'true':'false'}), AllowShort(${I.allowSell!==false?'true':'false'});
+Variables: BuyCond(false), SellCond(false), CloseLongCond(false), CloseShortCond(false), TimeOK(true);
+
+TimeOK = true;
+if UseTimeFilter then TimeOK = (Time >= StartTime and Time < EndTime);${days.length?`\nTimeOK = TimeOK and ${days.join(' and ')};`:''}
+
+BuyCond = ${buy};
+SellCond = ${sell};
+CloseLongCond = ${cb};
+CloseShortCond = ${cs};
+
+if StopLossPoints > 0 then SetStopLoss(StopLossPoints * BigPointValue);
+if TakeProfitPoints > 0 then SetProfitTarget(TakeProfitPoints * BigPointValue);
+
+if CloseLongCond and MarketPosition = 1 then Sell ("Exit Long") next bar at market;
+if CloseShortCond and MarketPosition = -1 then BuyToCover ("Exit Short") next bar at market;
+
+if TimeOK and AllowLong and BuyCond and MarketPosition <= 0 then
+  Buy ("Buy") Contracts contracts next bar at market;
+if TimeOK and AllowShort and SellCond and MarketPosition >= 0 then
+  SellShort ("Sell") Contracts contracts next bar at market;
+`;
+ return {code:out,issues:cx.issues,notes:cx.notes};
+}
+function platInfo(){const pl=strategy.platform||'MetaTrader 5',kd=strategy.kind||'Strategy';return {pl,kd,ext:pl==='MetaTrader 4'?'mq4':pl==='TradeStation'?'txt':'mq5',suffix:kd==='Indicator'?'_Indicator':''}}
+function showGenerated(r){
+ lastCode=r.code;const c=document.getElementById('codeOut');if(c)c.textContent=r.code;
+ const st=document.getElementById('generatorStatus');
+ if(st){let h=r.issues.length?`<b>Generation warnings (${r.issues.length})</b><ul>${r.issues.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')}</ul><p>Conditions marked unavailable were written as 0 or false, so check them before use.</p>`:'<b>Generator checks passed for all selected conditions.</b> Compile in the platform editor and test before live use.';
+  if(r.notes.length)h+=`<ul>${r.notes.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')}</ul>`;st.innerHTML=h}
+ bindSourceButtons();
+}
+function generateAny(){
+ const {pl,kd}=platInfo();
+ if(pl==='MetaTrader 5'&&kd==='Strategy')return generateCode();
+ try{let r;if(pl==='MetaTrader 4')r=kd==='Strategy'?genMQL4EA():genMQL4Ind();else if(pl==='MetaTrader 5')r=genMQL5Ind();else r=genTS(kd);showGenerated(r)}catch(e){toast('Could not generate: '+e.message)}
+}
+function refreshBrand(){const a=document.getElementById('strategyKind'),b=document.getElementById('strategyName'),c=document.getElementById('strategyPlat');if(a)a.textContent=strategy.kind||'Strategy';if(b)b.textContent=strategy.name||'';if(c)c.textContent=strategy.platform||'MetaTrader 5'}
+function newStrategy(){
+ const box=overlay();const head=mk('div','','display:flex;justify-content:space-between;align-items:center;margin-bottom:8px');head.appendChild(mk('b','Create New','font-size:16px'));head.appendChild(mk('button','\u2715','border:0;background:none;font-size:20px',closeLib));box.appendChild(head);
+ const sel=(opts,cur)=>{const s=document.createElement('select');s.style.cssText='width:100%;box-sizing:border-box;padding:9px;font-size:14px;margin-bottom:8px';opts.forEach(o=>{const op=document.createElement('option');op.textContent=o;if(o===cur)op.selected=true;s.appendChild(op)});return s};
+ const plat=sel(['MetaTrader 4','MetaTrader 5','TradeStation'],strategy.platform||'MetaTrader 5');const kind=sel(['Strategy','Indicator'],strategy.kind||'Strategy');
+ box.appendChild(plat);box.appendChild(kind);
+ box.appendChild(mk('div','Name','font-size:12px;color:#555'));const nm=document.createElement('input');nm.style.cssText='width:100%;box-sizing:border-box;padding:9px;font-size:14px;border:1px solid #999;border-radius:4px;margin-bottom:8px';box.appendChild(nm);
+ box.appendChild(mk('div','Comment (optional)','font-size:12px;color:#555'));const cm=document.createElement('textarea');cm.style.cssText='width:100%;box-sizing:border-box;height:70px;font-size:14px;border:1px solid #999;border-radius:4px;margin-bottom:8px';box.appendChild(cm);
+ if(JSON.stringify(strategy.blocks).includes('"condition"'))box.appendChild(mk('div','Your current rules will be cleared. Use Save first if you want to keep them.','font-size:12px;color:#a00;margin-bottom:8px'));
+ const row=mk('div','');row.appendChild(mk('button','Create',BTN,()=>{const n=nm.value.trim()||'New Strategy';closeLib();applyStrategy({name:n,platform:plat.value,kind:kind.value,comment:cm.value});lastCode='';toast('Created '+kind.value.toLowerCase()+' for '+plat.value+'.')}));
+ row.appendChild(mk('button','Save current first',BTN2,()=>{closeLib();openLibrary()}));row.appendChild(mk('button','Cancel',BTN2,closeLib));box.appendChild(row);
+}
+function autosave(){try{localStorage.setItem(AUTO_KEY,JSON.stringify(strategy))}catch(e){}}
+if(typeof document.addEventListener==='function'){document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')autosave()});window.addEventListener('pagehide',autosave);setInterval(autosave,5000)}
+try{const a=localStorage.getItem(AUTO_KEY);if(a){const o=JSON.parse(a);if(o&&o.blocks)applyStrategy(o)}}catch(e){}
+function opChanged(){const hide=/^pointing/.test(document.getElementById('operator').value);for(const sel of ['.rightpanel','.rightside']){const el=document.querySelector(sel);if(el)el.style.display=hide?'none':''}}
+
+render();
+</script></body></html>
